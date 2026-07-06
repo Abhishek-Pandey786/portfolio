@@ -119,7 +119,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 ## Screenshots / Demo
 
 <a href="https://portfolio-topaz-beta-91.vercel.app/">
-  <img src="/public/screenshot.png" alt="Portfolio Screenshot" width="100%" />
+  <img src="public/screenshot.png" alt="Portfolio Screenshot" width="100%" />
 </a>
 
 *(Click the image to view the live deployment)*
