@@ -10,6 +10,8 @@ Premium developer portfolio showcasing backend engineering, AI workflow evaluati
 
 ## Project Overview
 
+**[🌍 View Live Deployment](https://portfolio-topaz-beta-91.vercel.app/)**
+
 This is a personal developer portfolio built to showcase engineering capabilities, past projects, and technical experience. It serves as a static, single-page application optimized for performance and visual fidelity. The project heavily utilizes a custom animation system built on Framer Motion and GSAP, ensuring smooth transitions and micro-interactions without compromising accessibility or layout stability. All content is driven by a single structured TypeScript data file for easy updates.
 
 ## Architecture Diagram
@@ -116,7 +118,11 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 
 ## Screenshots / Demo
 
-*(Add screenshots of the live portfolio here)*
+<a href="https://portfolio-topaz-beta-91.vercel.app/">
+  <img src="/public/screenshot.png" alt="Portfolio Screenshot" width="100%" />
+</a>
+
+*(Click the image to view the live deployment)*
 
 ## Known Limitations
 
