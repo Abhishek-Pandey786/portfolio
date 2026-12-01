@@ -42,6 +42,5 @@ next-env.d.ts
 
 # AI Agent metadata
 AGENTS.md
-CLAUDE.md
 antigravity.md
 .github/copilot-instructions.md
