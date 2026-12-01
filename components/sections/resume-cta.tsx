@@ -21,7 +21,7 @@ export function ResumeCtaSection() {
               <h2 className="mt-4 text-2xl font-semibold text-white md:text-3xl">
                 {siteConfig.resume.title}
               </h2>
-              <p className="mt-3 max-w-md text-sm text-white/50">
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/65">
                 {siteConfig.resume.description}
               </p>
             </div>
@@ -39,7 +39,7 @@ export function ResumeCtaSection() {
             {siteConfig.resume.highlights.map((item) => (
               <div
                 key={item}
-                className="p-4 text-center text-xs text-white/50 transition-colors duration-300 hover:text-white hover:bg-white/[0.03] md:p-5"
+                className="p-4 text-center text-xs text-white/65 transition-colors duration-300 hover:bg-white/[0.03] hover:text-white md:p-5"
               >
                 {item}
               </div>

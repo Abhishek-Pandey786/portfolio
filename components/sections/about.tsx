@@ -37,8 +37,8 @@ export function AboutSection() {
 
       {/* Terminal line */}
       <Reveal delay={0.08} direction="left">
-        <div className="mt-8 inline-block rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3">
-          <p className="font-mono text-xs text-accent-cyan">
+        <div className="mt-8 inline-block max-w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 md:px-5">
+          <p className="break-words font-mono text-xs leading-relaxed text-accent-cyan">
             {siteConfig.about.terminalLine}
           </p>
         </div>
@@ -61,7 +61,7 @@ export function AboutSection() {
                   <h3 className="text-base font-semibold text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/50">
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">
                     {item.description}
                   </p>
                 </div>

@@ -2,7 +2,7 @@ import { siteConfig } from "@/data/portfolio";
 
 export function FooterSection() {
   return (
-    <footer className="border-t border-white/10 px-6 py-10 text-sm text-white/40">
+    <footer className="border-t border-white/10 px-6 py-10 text-sm text-white/55">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-semibold text-white">{siteConfig.name}</p>

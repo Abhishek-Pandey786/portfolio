@@ -50,7 +50,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden px-6 pb-20 pt-24 md:px-10 lg:px-16"
+      className="relative overflow-hidden px-6 pb-16 pt-20 md:px-10 md:pb-24 md:pt-28 lg:px-16"
     >
       {/* Background glows */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(79,209,255,0.12),_transparent_55%),radial-gradient(circle_at_80%_20%,_rgba(167,139,250,0.08),_transparent_50%)]" />
@@ -64,7 +64,7 @@ export function HeroSection() {
         className="glow-pulse absolute left-10 top-40 h-32 w-32 rounded-full bg-violet-400/8 blur-3xl"
       />
 
-      <div className="relative mx-auto grid w-full max-w-6xl gap-16 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+      <div className="relative mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:gap-16">
         {/* Left — Identity */}
         <Reveal>
           <div className="flex flex-col gap-5">
@@ -72,18 +72,19 @@ export function HeroSection() {
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
               Available for opportunities
             </div>
-            <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
               <span className="gradient-text">{siteConfig.name}</span>
             </h1>
-            <p className="text-lg text-white/60 md:text-xl">
+            <p className="text-lg font-medium text-white/75 md:text-2xl">
               <RotatingTitle items={siteConfig.heroTitles} />
             </p>
-            <p className="max-w-xl text-base leading-relaxed text-white/50 md:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-white/70 md:text-lg">
               {siteConfig.tagline}
             </p>
             <div className="mt-1 flex flex-wrap gap-3">
               <Button
                 asChild
+                size="lg"
                 className="cta-pulse rounded-full bg-white px-6 text-black hover:bg-white/90"
               >
                 <Link href="#projects">
@@ -93,13 +94,14 @@ export function HeroSection() {
               </Button>
               <Button
                 asChild
+                size="lg"
                 variant="outline"
                 className="rounded-full border-white/15 px-6 text-white transition-all duration-300 hover:bg-white/10 hover:border-white/30"
               >
                 <Link href="#contact">Get In Touch</Link>
               </Button>
             </div>
-            <div className="mt-2 flex items-center gap-2 text-sm text-white/40">
+            <div className="mt-2 flex items-start gap-2 text-sm leading-relaxed text-white/55">
               <Sparkles className="h-3.5 w-3.5 text-accent-cyan" />
               {siteConfig.heroStatline}
             </div>
@@ -148,12 +150,12 @@ export function HeroSection() {
             {/* Profile Avatar */}
             <div className="relative flex items-center justify-center rounded-full shadow-[0_0_30px_8px_rgba(79,209,255,0.12),0_0_60px_16px_rgba(167,139,250,0.08)]">
               <div className="rounded-full bg-gradient-to-br from-cyan-400 via-violet-400 to-cyan-400 p-[3px] animate-[avatar-glow_4s_ease-in-out_infinite] bg-[length:300%_300%]">
-                <div className="relative h-[180px] w-[180px] overflow-hidden rounded-full bg-black/20">
+                <div className="relative h-48 w-48 overflow-hidden rounded-full bg-black/20">
                   <Image
                     src="/profile.jpeg"
                     alt={`${siteConfig.name} profile photo`}
                     fill
-                    sizes="180px"
+                    sizes="192px"
                     priority
                     quality={100}
                     className="object-cover"
@@ -170,14 +172,16 @@ export function HeroSection() {
                   glowColor={i === 0 ? "cyan" : "white"}
                 >
                   <div
-                    className={`rounded-2xl border p-5 transition-colors ${
+                    className={`rounded-2xl border p-4 transition-colors md:p-5 ${
                       i === 0
                         ? "border-cyan-400/20 bg-cyan-400/5"
                         : "border-white/10 bg-white/[0.03]"
                     }`}
                   >
-                    <p className="text-2xl font-bold text-white">{stat.value}</p>
-                    <p className="mt-1.5 text-xs text-white/50">{stat.label}</p>
+                    <p className="text-xl font-bold text-white md:text-2xl">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1.5 text-xs text-white/65">{stat.label}</p>
                   </div>
                 </HoverCard>
               ))}

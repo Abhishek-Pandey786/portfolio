@@ -1,6 +1,6 @@
 "use client";
 
-import { Link2, AtSign, Mail, Code2, MapPin, Clock } from "lucide-react";
+import { Link2, AtSign, Mail, Code2, MapPin } from "lucide-react";
 
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/motion/reveal";
@@ -48,7 +48,7 @@ export function ContactSection() {
         <Reveal delay={0.08} direction="left">
           <HoverCard glowColor="cyan">
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-              <p className="text-sm text-white/50">
+              <p className="text-sm leading-relaxed text-white/65">
                 {siteConfig.contact.availability}
               </p>
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -58,7 +58,7 @@ export function ContactSection() {
                     href={link.href}
                     target={link.label !== "Email" ? "_blank" : undefined}
                     rel={link.label !== "Email" ? "noopener noreferrer" : undefined}
-                    className="group flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-white/50 transition-all duration-300 hover:border-cyan-400/25 hover:bg-cyan-400/[0.04] hover:text-white"
+                    className="group flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-white/65 transition-all duration-300 hover:border-cyan-400/25 hover:bg-cyan-400/[0.04] hover:text-white"
                   >
                     {link.icon}
                     <span className="text-xs">{link.label}</span>
@@ -74,23 +74,15 @@ export function ContactSection() {
           <div className="flex flex-col gap-4">
             <HoverCard glowColor="cyan">
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <div className="flex items-center gap-2 text-sm text-white/50">
+                <div className="flex items-center gap-2 text-sm text-white/65">
                   <MapPin className="h-4 w-4 text-accent-cyan" />
                   {siteConfig.location}
                 </div>
               </div>
             </HoverCard>
-            <HoverCard glowColor="violet">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <div className="flex items-center gap-2 text-sm text-white/50">
-                  <Clock className="h-4 w-4 text-accent-violet" />
-                  {siteConfig.contact.note}
-                </div>
-              </div>
-            </HoverCard>
             <HoverCard glowColor="emerald">
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <div className="flex items-center gap-2 text-sm text-white/50">
+                <div className="flex items-center gap-2 text-sm text-white/65">
                   <Mail className="h-4 w-4 text-emerald-400" />
                   {siteConfig.social.emailLabel}
                 </div>

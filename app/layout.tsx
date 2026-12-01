@@ -17,21 +17,36 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | Portfolio`,
-  description: siteConfig.tagline,
+  title: `${siteConfig.name} | Software Engineer`,
+  description:
+    "Software Engineer focused on Python backend and API development, full-stack applications, database integration, and AI-integrated applications.",
   metadataBase: new URL(siteConfig.siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: `${siteConfig.name} | Portfolio`,
-    description: siteConfig.tagline,
+    title: `${siteConfig.name} | Software Engineer`,
+    description:
+      "Python backend and API development, full-stack applications, database integration, and practical AI service integration.",
     url: siteConfig.siteUrl,
     siteName: `${siteConfig.name} Portfolio`,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Abhishek Pandey - Software Engineer focused on Python backend, full-stack development, and AI-integrated applications",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Portfolio`,
-    description: siteConfig.tagline,
+    title: `${siteConfig.name} | Software Engineer`,
+    description:
+      "Python backend and API development, full-stack applications, database integration, and practical AI service integration.",
+    images: ["/opengraph-image"],
   },
 };
 

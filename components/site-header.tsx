@@ -20,13 +20,13 @@ export function SiteHeader() {
         </Link>
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-6 text-sm text-white/60 md:flex"
+          className="hidden items-center gap-2 text-sm text-white/60 md:flex lg:gap-6"
         >
           {siteConfig.navigation.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="nav-link transition-colors hover:text-white"
+              className="nav-link whitespace-nowrap transition-colors hover:text-white"
             >
               {item.label}
             </Link>
@@ -54,7 +54,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-lg px-3 py-2.5 text-sm text-white/60 transition-colors hover:bg-white/5 hover:text-white"
+                  className="rounded-lg px-3 py-2.5 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white"
                   onClick={() => setIsOpen(false)}
                 >
                   {item.label}
