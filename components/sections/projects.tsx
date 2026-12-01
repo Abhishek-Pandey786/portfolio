@@ -38,21 +38,6 @@ const campusSyncScreenshots = [
     width: 1390,
     height: 677,
   },
-  {
-    src: "/projects/campusync/campusync-screen-01.png",
-    label: "Sign in",
-    alt: "CampusSync sign-in screen with email and password fields and sign-in and sign-up controls.",
-    width: 1387,
-    height: 727,
-  },
-  // Screen 06 is byte-identical to screen 05 and is represented by this single gallery item.
-  {
-    src: "/projects/campusync/campusync-screen-05.png",
-    label: "Dashboard variation",
-    alt: "CampusSync dashboard variation with sample request totals, model status, and request types.",
-    width: 1372,
-    height: 655,
-  },
 ];
 
 export function ProjectsSection() {
