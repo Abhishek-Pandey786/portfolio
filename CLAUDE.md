@@ -82,9 +82,12 @@ Education Platform, TheraScape, Operational Analytics Dashboard, Punch It. Their
 
 ## Design constraints
 
-Refine, don't replace. Dark engineering aesthetic, cyan + violet accents, Space Grotesk + JetBrains Mono, restrained gradients, professional cards.
-Avoid: excessive glow, gaming aesthetics, heavy glassmorphism, unnecessary animation, generic templates, text walls, stock or fabricated screenshots.
-Prefer existing tokens in `globals.css` over new raw colour values.
+Direction (approved for the redesign branch): typography-led, dark, understated. Warm near-black base, one accent colour (`--signal`), cyan and violet only as small project markers (CampusSync cyan, CUMA violet). Space Grotesk + JetBrains Mono unless the owner approves a change.
+Layout: numbered sections, asymmetric two-column layouts, ruled lists instead of repeated cards; projects as case studies (screenshots, spec list from verified facts, architecture diagram, owner-written notes).
+Motion: purposeful only (explains structure or confirms an action), transform/opacity/stroke only, no looping or decorative animation, every animation must respect prefers-reduced-motion.
+Avoid: gradient text, glow, stat cards, chip walls, fake terminal lines, heavy glassmorphism, gaming aesthetics, generic templates, text walls, stock or fabricated screenshots, text below 13 px, text below 4.5:1 contrast.
+Use the tokens in `globals.css`; do not add raw colour values in components.
+Architecture diagrams and "what I'd do differently" notes use only facts or wording supplied by the owner; unconfirmed diagrams must not render in production.
 
 ## Screenshots and assets
 
@@ -99,3 +102,4 @@ Prefer existing tokens in `globals.css` over new raw colour values.
 - Do not install, upgrade or remove dependencies unless the task says so.
 - Do not modify the CampusSync gallery component behaviour without approval; any shared-component change must be retested on CampusSync.
 - Always start local servers with `-H 127.0.0.1` (`next start` / `next dev`) so they are not reachable from the network.
+- Redesign work happens on `redesign/*` branches, one commit per phase; shared components, including the CampusSync gallery, change only with approval and a CampusSync retest.
