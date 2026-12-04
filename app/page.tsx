@@ -1,9 +1,9 @@
 import { SiteHeader } from "@/components/site-header";
 import {
   AboutSection,
-  AboutJourneySection,
-  AchievementsSection,
+  AdditionalProjectsSection,
   ContactSection,
+  EducationSection,
   ExperienceSection,
   FooterSection,
   HeroSection,
@@ -25,11 +25,11 @@ export default function Home() {
       <main id="content">
         <HeroSection />
         <AboutSection />
-        <AboutJourneySection />
         <SkillsSection />
         <ExperienceSection />
         <ProjectsSection />
-        <AchievementsSection />
+        <AdditionalProjectsSection />
+        <EducationSection />
         <ResumeCtaSection />
         <ContactSection />
       </main>

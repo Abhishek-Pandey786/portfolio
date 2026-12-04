@@ -1,143 +1,100 @@
-# Abhishek Pandey Portfolio
+# Abhishek Pandey — Portfolio
 
-Premium developer portfolio showcasing backend engineering, AI workflow evaluation, and production-ready architectures.
+Personal portfolio website of Abhishek Pandey, a software engineer.
 
-![Next.js](https://img.shields.io/badge/Next.js-16.2.5-black?style=flat&logo=next.js)
-![React](https://img.shields.io/badge/React-19.2.4-blue?style=flat&logo=react)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.0-06B6D4?style=flat&logo=tailwind-css)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.38-0055FF?style=flat&logo=framer)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat&logo=typescript)
+**Live site:** https://portfolio-topaz-beta-91.vercel.app/
 
-## Project Overview
+## What this is
 
-**[🌍 View Live Deployment](https://portfolio-topaz-beta-91.vercel.app/)**
+A single-page portfolio site built with Next.js. The page has these sections, in order:
+hero, about, technical skills, experience, featured projects, additional projects,
+education, resume (PDF download), contact and footer. A header provides anchor links
+to the sections, including a menu for small screens.
 
-This is a personal developer portfolio built to showcase engineering capabilities, past projects, and technical experience. It serves as a static, single-page application optimized for performance and visual fidelity. The project heavily utilizes a custom animation system built on Framer Motion and GSAP, ensuring smooth transitions and micro-interactions without compromising accessibility or layout stability. All content is driven by a single structured TypeScript data file for easy updates.
+- All pages are generated statically. The build output lists `/`, `/_not-found` and
+  `/opengraph-image` as static.
+- `app/opengraph-image.tsx` generates the social preview image (1200×630).
+- The CampusSync project card has a screenshot gallery with previous/next buttons and
+  thumbnails.
+- The site uses a dark theme.
 
-## Architecture Diagram
+There is no backend, database or API of its own, and the code reads no environment
+variables.
 
-```mermaid
-graph TD
-    A[User/Browser] -->|HTTP GET| B[Vercel Edge CDN]
-    B --> C[Next.js App Router]
-    
-    subgraph Frontend Architecture
-        C --> D[React 19 Server/Client Components]
-        D --> E[Framer Motion Animation Engine]
-        D --> F[Tailwind CSS Styling]
-    end
-    
-    subgraph Content Data Layer
-        C -->|Static Generation| G[data/portfolio.ts]
-    end
-```
+## Tech stack
 
-## Key Features
+- Next.js (App Router)
+- React
+- TypeScript (strict mode)
+- Tailwind CSS
+- Framer Motion (scroll reveal, hover and menu animations) and GSAP (hero background glow)
+- next-themes (theme provider), lucide-react (icons)
+- Radix UI `Slot` and class-variance-authority for the shared Button component
+- Fonts: Space Grotesk and JetBrains Mono, loaded through `next/font`
 
-- **Static Content Generation** — Uses Next.js App Router to statically generate all sections at build time from `data/portfolio.ts`, resulting in near-instant load times.
-- **Custom Animation Engine** — Implements a reusable `Reveal` wrapper component using Framer Motion with spring physics and directional variants for entrance animations, alongside a `HoverCard` system for interactive depth.
-- **Reduced Motion Support** — Fully integrates `prefers-reduced-motion` media queries natively in both Tailwind CSS and custom keyframes, gracefully degrading animations to static layouts for accessibility.
-- **Dynamic CSS Utilities** — Utilizes custom CSS keyframes in `globals.css` (e.g., `avatar-glow`, `cta-pulse`, `shimmer-sweep`) mapped to Tailwind classes for reusable micro-animations across the UI.
-- **Responsive Layout Architecture** — Uses a central `SectionShell` wrapper to maintain consistent padding, max-width constraints, and responsive grid behaviors across all 9 portfolio sections.
+Exact versions are in `package.json` and `package-lock.json`.
 
-## Tech Stack
+## Project structure
 
-| Layer | Technology | Version | Purpose |
-|-------|------------|---------|----------|
-| Framework | Next.js | 16.2.5 | App Router, SSR/SSG, Image Optimization |
-| UI Library | React | 19.2.4 | Component rendering |
-| Styling | Tailwind CSS | 4.0 | Utility-first styling |
-| Animation | Framer Motion | 12.38 | Spring-based physics and scroll reveals |
-| Animation | GSAP | 3.15.0 | Complex timeline and floating effects |
-| Icons | Lucide React | 1.14.0 | Scalable vector icons |
-| Primitives | Radix UI | 1.4.3 | Accessible unstyled UI components |
-
-## Project Structure
+Key files only:
 
 ```text
-portfolio/
-├── app/
-│   ├── globals.css        # Global styles, custom keyframes, utilities
-│   ├── layout.tsx         # Root layout, fonts, metadata
-│   └── page.tsx           # Main entry point assembling all sections
-├── components/
-│   ├── motion/            # Reusable Framer Motion wrappers (reveal, hover-card)
-│   ├── sections/          # Individual portfolio sections (Hero, About, Projects, etc.)
-│   ├── ui/                # Base UI components (Button, etc.)
-│   └── section-shell.tsx  # Layout wrapper for sections
-├── data/
-│   └── portfolio.ts       # Single source of truth for all portfolio content
-├── public/                # Static assets (profile image, resume PDF)
-└── next.config.ts         # Next.js configuration (Image qualities, Turbopack)
+app/
+  layout.tsx             Root layout: fonts, theme provider, page metadata
+  page.tsx               Composes the page sections in order
+  globals.css            Tailwind import, theme tokens, global styles and animations
+  opengraph-image.tsx    Generated social preview image
+components/
+  sections/              One component per page section, plus the screenshot gallery
+  motion/                Framer Motion wrappers (scroll reveal, hover effect)
+  ui/                    Shared UI primitives (button)
+  site-header.tsx        Header and navigation
+  section-shell.tsx      Shared section layout
+  section-heading.tsx    Shared section heading
+data/
+  portfolio.ts           Most of the site content (see below)
+lib/utils.ts             className helper
+public/                  profile.jpeg, resume.pdf, projects/campusync/ (screenshots)
+next.config.ts           Next.js config (restricts image qualities to 75 and 100)
+CLAUDE.md                Instructions for AI coding assistants working in this repository
 ```
 
-## API Reference
+## Where the content lives
 
-*No dynamic API endpoints exist in this project. The portfolio operates entirely as a statically generated frontend application.*
+Most text (name, navigation, hero, about, skills, experience, projects, education,
+resume link, contact details, footer) is in `data/portfolio.ts`. A few things are
+elsewhere:
 
-## Database Schema
+- The CampusSync screenshot list is in `components/sections/projects.tsx`.
+- The page title, description and social metadata are in `app/layout.tsx` and
+  `app/opengraph-image.tsx`.
+- A few labels are written directly in the components.
+- Images and the resume PDF are in `public/`.
 
-*No database is used. All content is statically defined and typed in `data/portfolio.ts`.*
+## Running locally
 
-## ML Pipeline
+Requirements: Node.js 20.9 or newer (the current 22 LTS is recommended) and npm (the
+repository uses `package-lock.json`).
 
-*No machine learning pipelines are integrated directly into this repository. (Note: ML projects like CampusSync are showcased within the portfolio content, but their source code is hosted in separate repositories).*
-
-## Environment Variables
-
-*This project does not require any environment variables for local development or production deployment.*
-
-## Getting Started
-
-### Prerequisites
-- Node.js 20.x or higher
-- npm 10.x or higher
-
-### Installation
 ```bash
-# Clone the repository
 git clone https://github.com/Abhishek-Pandey786/portfolio.git
-
-# Navigate to the project directory
 cd portfolio
-
-# Install dependencies
 npm install
+npm run dev      # start the development server (the URL is printed in the terminal)
+npm run lint     # ESLint
+npm run build    # production build (includes type checking)
+npm run start    # serve the production build (run npm run build first)
 ```
 
-### Running Locally
-```bash
-# Start the development server
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+## Testing
 
-## Docker Setup
+There is no automated test suite. The only checks are `npm run lint` and
+`npm run build`.
 
-*Docker is not required for this project as it is optimized for serverless edge deployment via Vercel.*
+## Hosting
 
-## Screenshots / Demo
-
-<a href="https://portfolio-topaz-beta-91.vercel.app/">
-  <img src="public/screenshot.png" alt="Portfolio Screenshot" width="100%" />
-</a>
-
-*(Click the image to view the live deployment)*
-
-## Known Limitations
-
-- **Hardcoded Content:** The portfolio data is tightly coupled to the codebase in `data/portfolio.ts`. Updating content requires a new deployment rather than utilizing a headless CMS.
-- **No Analytics:** Currently lacks user tracking or pageview analytics integration (e.g., Vercel Analytics or Google Analytics).
-- **Single Page Architecture:** As a single-page application, routing is handled entirely via scroll-based anchor links rather than distinct URL paths, which limits deep linking to specific sections for SEO.
-
-## Future Improvements
-
-- Migrate `data/portfolio.ts` to a headless CMS (e.g., Sanity or Contentful) to allow non-code content updates.
-- Integrate Vercel Analytics and Speed Insights for production monitoring.
-- Add internationalization (i18n) support for multiple languages.
-- Implement an interactive terminal component in the Hero section to parse and execute mock commands.
+The site is hosted on Vercel at the URL above.
 
 ## Author
 
-**Abhishek Pandey**  
-- GitHub: [@Abhishek-Pandey786](https://github.com/Abhishek-Pandey786)
+Abhishek Pandey — [GitHub](https://github.com/Abhishek-Pandey786)

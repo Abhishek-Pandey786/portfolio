@@ -19,7 +19,7 @@ export function SectionShell({
     <section
       id={id}
       className={cn(
-        "relative scroll-mt-24 px-6 py-20 md:px-10 lg:px-16",
+        "relative scroll-mt-24 px-6 py-16 md:px-10 md:py-20 lg:px-16",
         className
       )}
     >

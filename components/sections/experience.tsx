@@ -28,18 +28,18 @@ export function ExperienceSection() {
                     </h3>
                     <p className="mt-1 text-sm text-accent-cyan">{role.org}</p>
                   </div>
-                  <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs text-white/50">
+                  <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs text-white/65">
                     {role.duration}
                   </span>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-white/50">
+                <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/65">
                   {role.description}
                 </p>
                 <ul className="mt-5 space-y-2.5">
                   {role.highlights.map((item, i) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm text-white/60 transition-all duration-300"
+                      className="flex items-start gap-3 text-sm leading-relaxed text-white/70 transition-all duration-300"
                       style={{ transitionDelay: `${i * 50}ms` }}
                     >
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-cyan" />
@@ -51,7 +51,7 @@ export function ExperienceSection() {
                   {role.stack.map((item) => (
                     <span
                       key={item}
-                      className="skill-tag rounded-md border border-white/8 bg-white/[0.04] px-2.5 py-1 text-xs text-white/50"
+                      className="skill-tag rounded-md border border-white/8 bg-white/[0.04] px-2.5 py-1 text-xs text-white/65"
                     >
                       {item}
                     </span>

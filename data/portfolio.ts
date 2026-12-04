@@ -1,22 +1,24 @@
 export const siteConfig = {
   name: "Abhishek Pandey",
-  siteUrl: "https://example.com",
+  siteUrl: "https://portfolio-topaz-beta-91.vercel.app/",
   location: "India / Remote",
   tagline:
-    "Backend-oriented software engineer building scalable APIs, intelligent workflows, and operational automation systems.",
+    "Software Engineer focused on Python backend and API development, full-stack applications, database integration, and practical AI service integration.",
   heroTitles: [
-    "Backend Engineer",
-    "Full Stack Developer",
-    "AI Workflow Systems",
-    "API & Automation Engineer",
+    "Software Engineer",
+    "Python Backend & APIs",
+    "Full-Stack Development",
+    "AI-Integrated Applications",
   ],
-  heroStatline: "Robust APIs · Structured Backends · AI-Assisted Workflows",
+  heroStatline:
+    "Software Engineer | Python Backend & Full-Stack Development | AI-Integrated Applications",
   navigation: [
     { label: "About", href: "#about" },
-    { label: "Journey", href: "#journey" },
     { label: "Skills", href: "#skills" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
+    { label: "More Projects", href: "#additional-projects" },
+    { label: "Education", href: "#education" },
     { label: "Resume", href: "#resume" },
     { label: "Contact", href: "#contact" },
   ],
@@ -28,182 +30,153 @@ export const siteConfig = {
     emailLabel: "abhipa233@gmail.com",
   },
   stats: [
-    { label: "Major Projects", value: "6+" },
-    { label: "Languages & Tools", value: "20+" },
-    { label: "Workflow Systems", value: "3+" },
-    { label: "AI Evaluations", value: "Daily" },
+    { value: "Python", label: "Backend & API development" },
+    { value: "React + Node", label: "Full-stack applications" },
+    { value: "SQL", label: "PostgreSQL and MySQL" },
+    { value: "Gemini API", label: "AI service integration" },
   ],
   about: {
     eyebrow: "About me",
-    title: "Backend-oriented builder with AI workflow exposure",
+    title: "Software Engineer focused on backend and full-stack development",
     terminalLine:
-      "$ init portfolio --mode=backend-engineer --focus=ai-workflows",
+      "$ focus --backend=python --full-stack --ai-integrations",
     description:
-      "I blend systems-oriented engineering with AI evaluation workflows to build reliable APIs, full-stack applications, and operational automation systems.",
+      "I build Python backends and APIs, full-stack applications with database integrations, and practical features that connect applications to AI services.",
     highlights: [
       {
-        title: "Backend & API Engineering",
+        title: "Python Backend & APIs",
         description:
-          "Designing scalable workflows and modular backends using Python, Node.js, FastAPI, and Flask.",
+          "Building API-backed applications with Python, FastAPI, and relational databases.",
         icon: "server",
       },
       {
-        title: "AI Workflow Evaluation",
+        title: "Full-Stack Development",
         description:
-          "Assessing LLM responses, optimizing prompts, and analyzing AI quality in operational pipelines.",
-        icon: "brain",
-      },
-      {
-        title: "Structured Implementation",
-        description:
-          "Focusing on repository-oriented development, MVC architectures, and clean database integrations.",
+          "Connecting React interfaces with Node.js or Python backends and database workflows.",
         icon: "code",
       },
-    ],
-  },
-  journey: {
-    title: "From fundamentals to production workflows",
-    description:
-      "Each chapter highlights momentum: learning core OOPs, building full-stack apps, and evaluating AI models.",
-    timeline: [
       {
-        year: "2022–24",
-        title: "Core Engineering Concepts",
+        title: "AI-Integrated Applications",
         description:
-          "Mastered OOPs, MVC architecture, SQL, and repository-oriented development.",
-        tag: "Fundamentals",
-      },
-      {
-        year: "2024–25",
-        title: "Full Stack & Backend Projects",
-        description:
-          "Developed CampusSync, CUMA, and microservices platforms with robust APIs.",
-        tag: "Engineering",
-      },
-      {
-        year: "2026",
-        title: "AI Workflow Integration",
-        description:
-          "Joined Ethara AI to evaluate LLM responses and optimize analytical workflows.",
-        tag: "Operations",
+          "Integrating Gemini services and evaluating language model outputs for correctness, reasoning, instruction following, and safety.",
+        icon: "brain",
       },
     ],
   },
   skills: {
-    title: "A systems-focused engineering stack",
+    title: "Technical skills",
     description:
-      "Focused on building maintainable backends, automated workflows, and operational dashboards.",
+      "Core languages, frameworks, databases, and tools for backend, full-stack, and AI-integrated application development.",
     groups: [
       {
         title: "Languages",
         icon: "code",
-        items: ["Python", "JavaScript", "TypeScript", "Java", "SQL", "C++"],
+        items: ["Python", "JavaScript", "TypeScript", "Java", "SQL", "C/C++"],
       },
       {
-        title: "Backend",
+        title: "Backend & APIs",
         icon: "server",
-        items: ["Node.js", "Express.js", "FastAPI", "Flask", "REST APIs"],
+        items: ["FastAPI", "Flask", "Node.js", "Express.js", "REST APIs", "JWT Authentication", "RBAC", "OOP", "Microservices Architecture"],
       },
       {
         title: "Frontend",
         icon: "layout",
-        items: [
-          "React.js",
-          "Next.js",
-          "HTML5",
-          "CSS3",
-          "Tailwind CSS",
-          "Material UI",
-        ],
+        items: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
       },
       {
-        title: "Databases",
+        title: "Databases & Data",
         icon: "database",
-        items: ["MongoDB", "PostgreSQL", "MySQL", "SQLite"],
+        items: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Firebase", "SQL Query Design", "pandas", "NumPy", "scikit-learn"],
       },
       {
-        title: "Developer Tools",
+        title: "Tools & Infrastructure",
         icon: "wrench",
-        items: [
-          "Git",
-          "GitHub",
-          "Docker",
-          "Postman",
-          "Maven",
-          "VS Code",
-          "Jupyter",
-        ],
+        items: ["Git", "GitHub", "Docker", "Docker Compose", "Postman", "Alembic", "AWS Fundamentals", "CI/CD (Basic)"],
       },
       {
-        title: "Core Concepts",
-        icon: "book",
-        items: [
-          "OOPs",
-          "MVC Architecture",
-          "Modular Architecture",
-          "Repository-Oriented Dev",
-          "Role-Based Systems",
-          "API Engineering",
-          "Workflow Automation",
-        ],
-      },
-      {
-        title: "AI & Analytical",
+        title: "AI & Evaluation",
         icon: "brain",
-        items: [
-          "LLM Evaluation",
-          "Prompt Engineering",
-          "Quality Analysis",
-          "Structured Reasoning",
-          "Operational Intelligence",
-        ],
+        items: ["Gemini API", "LLM Evaluation", "Prompt Analysis", "AI-Generated Code Evaluation", "ML Classification"],
       },
     ],
   },
   experience: {
-    title: "Experience rooted in operations and evaluation",
+    title: "LLM post-training support at Ethara AI",
     description:
-      "Supporting AI pipelines and ensuring workflow consistency through analytical assessment.",
+      "Internship work focused on data preparation, output evaluation, and analysis of model response failures.",
     roles: [
       {
         title: "LLM Post-Training Intern",
         org: "Ethara AI",
-        duration: "Jan 2026 – May 2026 · Remote",
+        duration: "January 27, 2026 – May 12, 2026 · Remote",
         description:
-          "Evaluating AI-generated responses and optimizing structured analytical workflows in production evaluation pipelines.",
+          "Supported LLM post-training workflows through data preparation and evaluation tasks.",
         highlights: [
-          "Evaluated 800+ LLM responses across complex reasoning, instruction-following, and coding benchmarks, driving a ~15% improvement in post-training model alignment.",
-          "Identified and cataloged 100+ prompt-response anomalies and logic hallucinations, providing critical failure-mode analysis that reduced pipeline evaluation error rates by ~20%.",
-          "Collaborated in benchmarking structured response evaluation workflows, streamlining feedback cycles by ~25% for internal AI evaluation pipelines.",
-          "Designed structured test cases and reasoning prompts, expanding evaluation benchmark coverage by ~30% for domain-specific LLM workflows.",
+          "Evaluated AI-generated outputs for correctness, reasoning accuracy, instruction following, and safety.",
+          "Analyzed incorrect model responses, edge cases, and recurring failure patterns.",
+          "Contributed to evaluation guidelines, standard operating procedures, and quality benchmarks.",
         ],
         stack: [
-          "Prompt Analysis",
-          "Quality Assessment",
-          "Workflow Evaluation",
-          "Structured Reasoning",
+          "LLM Evaluation",
+          "Data Preparation",
+          "Failure Analysis",
+          "Evaluation Guidelines",
         ],
       },
     ],
   },
   projects: {
-    title: "Structured backend and full-stack projects",
+    title: "Backend, full-stack, and AI-integrated projects",
     description:
-      "Each build showcases systems thinking, modular architecture, and API-driven design.",
-    featured: {
-      title: "CampusSync",
-      category: "Intelligent Workflow Automation",
-      description:
-        "Flagship backend system featuring role-based workflows, ML-based delay prediction, operational dashboards, alert systems, and scalable authentication.",
-      highlights: [
-        "Built a full-stack workflow automation platform (React, FastAPI, PostgreSQL) handling 25+ APIs, improving request processing efficiency by ~35% and reducing manual intervention.",
-        "Developed and deployed ML delay prediction models (LR, RF, GB, SVM, MLP) achieving 98.6% accuracy, enabling proactive alerts that reduced delayed requests by ~30%.",
-        "Designed real-time analytics dashboards and alerting system, cutting issue detection time by ~40% and improving admin response time through automated email escalation.",
-      ],
-      stack: ["Python", "FastAPI", "PostgreSQL", "React.js", "Docker"],
-      repo: "https://github.com/Abhishek-Pandey786/campus-sync-wokflow-automation",
-    },
-    items: [
+      "Project work spanning REST APIs, database workflows, full-stack applications, and AI service integration.",
+    featured: [
+      {
+        title: "CampusSync",
+        category: "Workflow Automation & ML Evaluation",
+        description:
+          "A workflow application with a React frontend, FastAPI REST APIs, PostgreSQL-backed workflow data, machine learning inference, Gemini-generated prediction explanations, and SLA email alerts.",
+        highlights: [
+          "Implemented 29 REST API endpoints across five routers, with JWT authentication and bcrypt password hashing.",
+          "Created a PostgreSQL schema covering six workflow stages and audit logging; engineered 19 workflow-data features and evaluated five scikit-learn classifiers.",
+          "Logistic Regression reported 98.68% accuracy and a 0.9756 F1 score in model evaluation; these are evaluation results, not real-world operational performance claims.",
+          "Built a React frontend, exposed ML inference through a REST endpoint, and integrated Gemini 2.0 Flash to explain predictions.",
+          "Configured SMTP alerts for SLA breaches and Docker Compose across three services.",
+        ],
+        stack: [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "React",
+          "scikit-learn",
+          "Gemini 2.0 Flash",
+          "Docker Compose",
+        ],
+        repo: "https://github.com/Abhishek-Pandey786/campus-sync-wokflow-automation",
+      },
+      {
+        title: "CUMA",
+        category: "Full-Stack & AI Integration",
+        description:
+          "CUMA (CHRIST University Multilingual AI Assistant) is a multilingual AI assistant with a React frontend, a Node.js/Express backend, a separate Python AI service, and MySQL.",
+        highlights: [
+          "Implemented 20 REST endpoints with JWT authentication and role-based access control across three roles.",
+          "Designed a MySQL schema for users, sessions, courses, and OTP workflows.",
+          "Implemented concurrent PDF processing with 1,000-character chunks using a three-worker ThreadPoolExecutor, and added exponential backoff for transient Gemini API failures.",
+        ],
+        stack: [
+          "React.js",
+          "Node.js",
+          "Express.js",
+          "Python",
+          "MySQL",
+          "Gemini API",
+          "PyPDF2",
+          "Tesseract OCR",
+        ],
+        repo: "https://github.com/Abhishek-Pandey786/CUMA",
+      },
+    ],
+    additional: [
       {
         title: "Education Platform",
         category: "Microservices Architecture",
@@ -216,23 +189,15 @@ export const siteConfig = {
         title: "TheraScape",
         category: "AI Wellness Platform",
         description:
-          "API-driven architecture integrating AI-assisted conversational workflows with JWT authentication.",
+          "API-driven application integrating AI-assisted conversational workflows with JWT authentication.",
         stack: ["Spring Boot", "Flask", "MongoDB", "JWT"],
         repo: "https://github.com/Abhishek-Pandey786/therascape-ai-therapy-assistant",
       },
       {
-        title: "CUMA",
-        category: "Multilingual AI Assistant",
+        title: "Operational Analytics Dashboard",
+        category: "Operational Analytics",
         description:
-          "Conversational assistant with speech-to-text, translation, and role-based user management via Gemini API.",
-        stack: ["React.js", "Node.js", "MySQL", "Gemini API"],
-        repo: "https://github.com/Abhishek-Pandey786/CUMA",
-      },
-      {
-        title: "Analytics Dashboard",
-        category: "Operational Intelligence",
-        description:
-          "Insight-oriented visualization tool for monitoring operational metrics and reporting workflows.",
+          "Visualization tool for monitoring operational metrics and reporting workflows.",
         stack: ["Python", "SQL", "React.js", "PostgreSQL"],
         repo: "https://github.com/Abhishek-Pandey786/operational-analytics",
       },
@@ -240,64 +205,43 @@ export const siteConfig = {
         title: "Punch It",
         category: "Desktop Application",
         description:
-          "Layered MVC desktop app for attendance management with prediction logic and CSV export.",
+          "MVC desktop application for attendance management with prediction logic and CSV export.",
         stack: ["Java", "JavaFX", "SQLite", "Maven"],
         repo: "https://github.com/Abhishek-Pandey786/punch-it",
       },
     ],
   },
-  achievements: {
-    title: "Achievements & AI exposure",
-    description:
-      "Education, analytical focus areas, and operational intelligence exposure.",
+  education: {
+    title: "Master of Computer Applications",
+    description: "",
     items: [
       {
-        title: "MCA Candidate",
+        title: "CHRIST University",
         type: "Education",
-        description:
-          "Pursuing Master of Computer Applications with a focus on software engineering.",
-      },
-      {
-        title: "LLM Response Evaluation",
-        type: "AI Operations",
-        description:
-          "Analyzing comparative reasoning and output consistency in AI models at Ethara AI.",
-      },
-      {
-        title: "Prompt Engineering Analysis",
-        type: "Evaluation",
-        description:
-          "Optimizing structured analytical tasks and AI generation consistency.",
-      },
-      {
-        title: "AI Workflow Operations",
-        type: "Systems",
-        description:
-          "Assessing quality and reliability in AI-assisted operational pipelines.",
+        description: "2024–2026",
       },
     ],
   },
   resume: {
-    title: "Resume built for ATS and engineering teams",
+    title: "Download my resume",
     description:
-      "Download the latest PDF for my full workflow experience, technical stack, and implementation details.",
+      "View my education, experience, selected projects, and technical skills.",
     url: "/resume.pdf",
     highlights: [
-      "Backend API Engineering",
-      "Workflow Automation",
-      "AI Evaluation Experience",
-      "Full Stack Development",
+      "Python Backend & APIs",
+      "Full-Stack Development",
+      "Database Integration",
+      "AI Service Integration",
     ],
   },
   contact: {
     title: "Let's build something together",
     description:
-      "Open to backend engineering, AI workflow roles, full-time positions, internships, and collaborations.",
+      "Open to software engineering roles.",
     availability:
-      "Currently open to full-time roles, internships, and engineering collaborations.",
-    note: "Response time: usually within 24 hours.",
+      "Reach me by email or through the links below.",
   },
   footerTagline:
-    "Engineered with structured logic, modern tools, and an implementation-first mindset.",
+    "Software Engineer focused on Python backend, full-stack development, and AI-integrated applications.",
   copyright: "2026 Abhishek Pandey. All rights reserved.",
 };
