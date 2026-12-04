@@ -46,7 +46,6 @@ Phases 1–5A were never committed individually, so per-phase diffs can't be rec
 
 ## Open owner decisions
 
-- Are the admin credentials shown in screen 01 valid on any reachable CampusSync deployment or public seed? If so, rotate them.
 - Delete the gitignored `.github/copilot-instructions.md`?
 
 ## Decisions
@@ -60,6 +59,7 @@ Phases 1–5A were never committed individually, so per-phase diffs can't be rec
 - 2026-12-04 (owner): The Vercel production branch is `main`, verified in the Vercel dashboard.
 - 2026-12-04 (owner): `resume.pdf` keeps the CUMA version numbers (React 19, Gemini 1.5 Pro, MySQL 8.0) and the broader skills list. The website intentionally shows no version numbers, so the two differ on purpose.
 - Dec 2026: Codex checkpoint ref removed. Unreferenced objects, including the sign-in screenshot, remain in `.git` until a separate, approved prune.
+- 2026-12-05 (owner): The CampusSync sign-in credentials shown in the removed screenshot were demo data, and the project is not deployed. No rotation needed.
 
 ## Known issues
 
