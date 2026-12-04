@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -9,15 +9,15 @@ import {
   AtSign,
   Mail,
   Code2,
-  Sparkles,
 } from "lucide-react";
 import gsap from "gsap";
 
 import { Button } from "@/components/ui/button";
-import { RotatingTitle } from "@/components/rotating-title";
 import { Reveal } from "@/components/motion/reveal";
 import { HoverCard } from "@/components/motion/hover-card-effect";
 import { siteConfig } from "@/data/portfolio";
+
+const headlineParts = siteConfig.heroStatline.split(" | ");
 
 export function HeroSection() {
   const glowRef = useRef<HTMLDivElement | null>(null);
@@ -75,8 +75,28 @@ export function HeroSection() {
             <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
               <span className="gradient-text">{siteConfig.name}</span>
             </h1>
-            <p className="text-lg font-medium text-white/75 md:text-2xl">
-              <RotatingTitle items={siteConfig.heroTitles} />
+            <p className="text-lg font-medium leading-normal text-white/75 md:text-2xl">
+              {headlineParts.map((part, index) => {
+                const words = part.split(" ");
+                const lead = words.slice(0, -2).join(" ");
+                const tail = words.slice(-2).join(" ");
+
+                return (
+                  <Fragment key={part}>
+                    <span className="inline-block">
+                      {lead && `${lead} `}
+                      <span className="whitespace-nowrap">
+                        {tail}
+                        {index < headlineParts.length - 1 && (
+                          <span aria-hidden="true" className="ml-1">
+                            |
+                          </span>
+                        )}
+                      </span>
+                    </span>{" "}
+                  </Fragment>
+                );
+              })}
             </p>
             <p className="max-w-2xl text-base leading-relaxed text-white/70 md:text-lg">
               {siteConfig.tagline}
@@ -100,10 +120,6 @@ export function HeroSection() {
               >
                 <Link href="#contact">Get In Touch</Link>
               </Button>
-            </div>
-            <div className="mt-2 flex items-start gap-2 text-sm leading-relaxed text-white/55">
-              <Sparkles className="h-3.5 w-3.5 text-accent-cyan" />
-              {siteConfig.heroStatline}
             </div>
             <div className="flex items-center gap-4 text-white/40">
               <a
