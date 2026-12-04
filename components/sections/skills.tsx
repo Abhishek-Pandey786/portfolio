@@ -39,7 +39,7 @@ export function SkillsSection() {
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {siteConfig.skills.groups.map((group, index) => (
           <Reveal key={group.title} delay={index * 0.06}>
-            <HoverCard glowColor="cyan">
+            <HoverCard glowColor="cyan" className="h-full">
               <div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-white/15">
                 <div className="flex items-center gap-2.5 text-white/70">
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5">

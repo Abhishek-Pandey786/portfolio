@@ -68,7 +68,7 @@ export function HeroSection() {
         {/* Left — Identity */}
         <Reveal>
           <div className="flex flex-col gap-5">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.4em] text-white/50">
+            <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.15em] text-white/50 min-[380px]:text-xs sm:tracking-[0.4em]">
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
               Open to software engineering roles
             </div>
