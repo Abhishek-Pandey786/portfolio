@@ -22,22 +22,23 @@ Branch: `chore/consolidate-phases-1-5a` (not pushed). `main` = `origin/main` = `
 | Recon | Read-only repository reconnaissance | lint, build, headless browser at 1440/1366/768/390 | — |
 | Gallery cleanup | Removed sign-in screen 01 and the duplicate "Dashboard variation" from the gallery; removed unreferenced screens 05 and 06 | lint, build, headless browser at 1440/768/390 | 1427ce2 |
 | Hero headline | Replaced the invisible rotating title with the static approved headline (decorative `|` separators `aria-hidden`); removed the duplicate smaller copy below the buttons | lint, build, headless Chrome at 1440/768/390/320 (wrapping, overflow, console, headings, accessibility tree, copied text) | 4b9df7e |
-| Next.js patch upgrade | `next` and `eslint-config-next` 16.2.5 → 16.4.6 (exact pins kept). Lockfile: `sharp` 0.34.5 → 0.35.6, `postcss` 8.5.14 → 8.5.23, plus `@next/*`, `@swc/helpers`, `nanoid`, `@emnapi/runtime`, `semver`. No other dependency changed. | lint, build (same 3 routes), headless Chrome at 1440/390 (home, hero, gallery with 4 thumbnails and arrows, `/opengraph-image` 200 PNG 1200×630), `npm audit --omit=dev` before/after | this commit |
+| Next.js patch upgrade | `next` and `eslint-config-next` 16.2.5 → 16.4.6 (exact pins kept). Lockfile: `sharp` 0.34.5 → 0.35.6, `postcss` 8.5.14 → 8.5.23, plus `@next/*`, `@swc/helpers`, `nanoid`, `@emnapi/runtime`, `semver`. No other dependency changed. | lint, build (same 3 routes), headless Chrome at 1440/390 (home, hero, gallery with 4 thumbnails and arrows, `/opengraph-image` 200 PNG 1200×630), `npm audit --omit=dev` before/after | 7fb0f9c |
+| CLAUDE.md update | Stack line updated to Next.js 16.4.6; added the rule to start local servers with `-H 127.0.0.1` | docs-only; diff reviewed; lint/build not run | 1db12c2 |
+| README rewrite + screenshot removal | Replaced the README with a verified description (what the site is, stack without versions, structure, where content lives, running locally, no automated tests, Vercel hosting). Removed unverified claims, badges, diagram, future ideas and the stale screenshot; deleted `public/screenshot.png` | docs-only; lint/build not run. Checked: no relative links or images, code fences balanced, every named path exists, no `screenshot.png` reference remains | this commit |
 
 Phases 1–5A were never committed individually, so per-phase diffs can't be reconstructed.
 
 ## Pending (in order)
 
-1. **Content fixes** (blocked on owner decisions below), including two new items:
+1. **Content fixes** ← *next* (blocked on owner decisions below), including two new items:
    - Hero intro paragraph repeats "Software Engineer", which the headline now also starts with (the About heading does too). Reword the intro; wording needs owner approval.
    - OG image text (`app/opengraph-image.tsx`) reads "Python Backend | Full-Stack Development | AI-Integrated Applications", which differs from the approved headline ("Python Backend & Full-Stack Development"). Align it.
-2. **README rewrite:** remove unverified claims (lines 3, 15, 37, 39), the old screenshot and inaccurate tech notes (including the Next.js version, now 16.4.6). ← *next*
-3. **`CLAUDE.md` stack line:** still says Next.js 16.2.5; update to 16.4.6 (docs-only commit).
-4. **Deploy** with approval; verify the live site and social image.
-5. **Phase 5B — CUMA gallery:** blocked until 4 authentic images are extracted from the CUMA SRS presentation (kept outside the repo) into `public/projects/cuma/`.
-6. **Accessibility and performance:** reduced motion (Framer, GSAP, loader, avatar; inverted glow behaviour), mobile menu (`aria-expanded`, Escape, nav label), contrast (footer 30% white, resume label 40% white), 1.2 s loader overlay, gallery preload/height jump/invalid figure HTML, featured-card hover.
-7. **Cleanup (approval required):** unused hero-orb / theme-toggle / command-terminal / rotating-title components, `heroTitles` data and three.js packages; unused starter SVGs; extraneous packages; light-theme variables. Also the remaining `npm audit` findings (see Known issues): evaluate moving `shadcn` to `devDependencies`, removing the unused three.js packages, and a non-breaking `npm audit fix`.
-8. Later: robots/sitemap, mobile gallery readability (full-size view), CampusSync prediction result screenshot, Node upgrade to ≥ 22.13.
+2. **Deploy** with approval; verify the live site and social image. The removed `public/screenshot.png` stays online at `/screenshot.png` until this deploy.
+3. **Add a fresh screenshot to the README** after the content fixes and the deploy.
+4. **Phase 5B — CUMA gallery:** blocked until 4 authentic images are extracted from the CUMA SRS presentation (kept outside the repo) into `public/projects/cuma/`.
+5. **Accessibility and performance:** reduced motion (Framer, GSAP, loader, avatar; inverted glow behaviour), mobile menu (`aria-expanded`, Escape, nav label), contrast (footer 30% white, resume label 40% white), 1.2 s loader overlay, gallery preload/height jump/invalid figure HTML, featured-card hover.
+6. **Cleanup (approval required):** unused hero-orb / theme-toggle / command-terminal / rotating-title components, `heroTitles` data and three.js packages; unused starter SVGs; extraneous packages; light-theme variables. Also the remaining `npm audit` findings (see Known issues): evaluate moving `shadcn` to `devDependencies`, removing the unused three.js packages, and a non-breaking `npm audit fix`.
+7. Later: robots/sitemap, mobile gallery readability (full-size view), CampusSync prediction result screenshot, Node upgrade to ≥ 22.13.
 
 ## Open owner decisions
 
@@ -68,6 +69,7 @@ Phases 1–5A were never committed individually, so per-phase diffs can't be rec
 - Gallery frame height jumps between images (575–621 px desktop, 188–237 px mobile).
 - `npm audit --omit=dev` after the Next.js upgrade: 22 flagged packages (2 critical, 11 high, 8 moderate, 1 low); before: 26 (3 / 14 / 8 / 1). `next`, `sharp`, `postcss` and `nanoid` are no longer flagged. Remaining, by origin (inferred from the dependency tree): 19 via `shadcn` (CLI tooling; the site only imports `shadcn/tailwind.css`), 2 via `@react-three/drei` (`cross-spawn`, `fflate`; only the unused hero-orb imports it), 2 via `next` (`baseline-browser-mapping`, `source-map-js`; npm reports a non-breaking `npm audit fix`, not applied). The two critical ones are `cross-spawn` and `proxy-addr`. Applicability not assessed; not fixed in this task.
 - Node 22.11.0 is below the 22.13 that six installed packages require (`@inquirer/*` via `shadcn`, one dev-only `eslint-visitor-keys`). `npm install` prints `EBADENGINE` warnings. Pre-existing.
+- `public/screenshot.png` is deleted from the repo but still served live at `/screenshot.png` (old site, claims since removed) until the next deploy.
 - Build under Node 22.11.0 prints `ExperimentalWarning: Importing JSON modules` during static page generation. New with 16.4.6; cosmetic (build exits 0); source file not identified.
 - LinkedIn and LeetCode links not machine-checkable; check manually.
 - Historical hydration warning: extension-caused; don't suppress.
@@ -79,3 +81,4 @@ Phases 1–5A were never committed individually, so per-phase diffs can't be rec
 - 2026-12-01 gallery cleanup: lint ✅, build ✅, headless Chrome at 1440/768/390: 4 gallery images, all thumbnails and arrows work, no broken images, no console errors.
 - 2026-12-04 hero headline: lint ✅, build ✅, headless Chrome at 1440/768/390/320: wrapping as designed, no horizontal overflow, one `h1` and no new headings, separators absent from the accessibility tree, no non-breaking spaces in copied text. A pre-existing gallery image preload console warning appears at 768/390/320. Not covered: real devices, screen-reader output, Lighthouse.
 - 2026-12-04 Next.js 16.4.6 upgrade: lint ✅, build ✅ (routes `/`, `/_not-found`, `/opengraph-image`, all static, unchanged), headless Chrome at 1440/390 on `next start` bound to 127.0.0.1: hero headline intact, gallery has 4 thumbnails and working arrows, no broken images, no HTTP errors, no console errors (the known gallery image preload warning still appears in the hero check at 390 px, as before the upgrade), `/opengraph-image` returns 200 `image/png` 1200×630. `npm audit --omit=dev`: 26 → 22. Not covered: real devices, a Vercel preview deployment, Lighthouse.
+- 2026-12-04 README rewrite and screenshot removal: docs-only change, so lint and build were not run. Checked by script and search: README has no relative links or images, code fences are balanced, every file path and npm script it names exists, no reference to `screenshot.png` remains. Not checked: how GitHub renders the README.
