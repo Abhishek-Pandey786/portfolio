@@ -14,8 +14,8 @@ const campusSyncScreenshots = [
     src: "/projects/campusync/campusync-screen-02.png",
     label: "Main dashboard",
     alt: "CampusSync dashboard with sample request totals, delay rate, pending and completed counts, model status, and request types.",
-    width: 1372,
-    height: 669,
+    width: 1361,
+    height: 659,
   },
   {
     src: "/projects/campusync/campusync-screen-03.png",
@@ -36,7 +36,7 @@ const campusSyncScreenshots = [
     label: "Service requests",
     alt: "CampusSync service requests screen with search, type and status filters, and a requests table.",
     width: 1390,
-    height: 677,
+    height: 676,
   },
 ];
 
