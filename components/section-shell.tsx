@@ -7,6 +7,11 @@ type SectionShellProps = {
   className?: string;
   children: ReactNode;
   divider?: boolean;
+  /**
+   * "default" keeps the original look (animated gradient divider).
+   * "editorial" is the typography-led variant: a flat 1px rule and more air.
+   */
+  variant?: "default" | "editorial";
 };
 
 export function SectionShell({
@@ -14,7 +19,22 @@ export function SectionShell({
   className,
   children,
   divider = true,
+  variant = "default",
 }: SectionShellProps) {
+  if (variant === "editorial") {
+    return (
+      <section
+        id={id}
+        className={cn(
+          "relative scroll-mt-20 border-t border-line px-6 py-24 md:px-10 md:py-32 lg:px-16",
+          className
+        )}
+      >
+        <div className="mx-auto w-full max-w-6xl">{children}</div>
+      </section>
+    );
+  }
+
   return (
     <section
       id={id}

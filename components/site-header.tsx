@@ -1,69 +1,98 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 
 import { siteConfig } from "@/data/portfolio";
 
+const MENU_ID = "site-menu";
+
 export function SiteHeader() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the menu and returns focus to the button that opened it.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  // Reset when the viewport becomes wide enough for the inline navigation.
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-black/60 backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="#hero" className="group flex items-center gap-2">
-          <span className="logo-hover text-lg font-semibold text-white">
-            {siteConfig.name}
-          </span>
-        </Link>
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-2 text-sm text-white/60 md:flex lg:gap-6"
-        >
-          {siteConfig.navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="nav-link whitespace-nowrap transition-colors hover:text-white"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <button
-          className="rounded-lg border border-white/10 p-2 text-white/60 transition-colors hover:text-white md:hidden"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
-      </div>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.nav
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-white/10 bg-black/90 backdrop-blur-xl md:hidden"
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas">
+      <div className="px-6 py-2 md:px-10 lg:px-16">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
+          <Link
+            href="#hero"
+            className="inline-flex min-h-11 items-center text-body font-semibold text-fg"
           >
-            <div className="flex flex-col gap-1 px-6 py-4">
+            {siteConfig.name}
+          </Link>
+
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center">
               {siteConfig.navigation.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="rounded-lg px-3 py-2.5 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.label}
-                </Link>
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-11 items-center px-3 text-small text-fg-muted underline-offset-8 decoration-signal hover:text-fg hover:underline"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
               ))}
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+            </ul>
+          </nav>
+
+          <button
+            ref={buttonRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls={MENU_ID}
+            onClick={() => setOpen((value) => !value)}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-fg-subtle px-4 text-small font-medium text-fg hover:border-signal hover:text-signal lg:hidden"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
+      </div>
+
+      <nav
+        id={MENU_ID}
+        aria-label="Primary"
+        hidden={!open}
+        className="border-t border-line bg-surface px-6 md:px-10 lg:hidden"
+      >
+        <ul className="mx-auto w-full max-w-6xl py-2">
+          {siteConfig.navigation.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 items-center text-body text-fg hover:text-signal"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

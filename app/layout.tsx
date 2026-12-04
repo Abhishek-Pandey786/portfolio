@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
-import { AiLoader } from "@/components/ai-loader";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/data/portfolio";
 import "./globals.css";
@@ -61,9 +60,8 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${displayFont.variable} ${monoFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-black text-white">
+      <body className="min-h-full bg-canvas text-fg">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <AiLoader />
           {children}
         </ThemeProvider>
       </body>

@@ -14,15 +14,15 @@ import {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-canvas text-fg">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-black"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-signal focus:px-4 focus:py-3 focus:text-small focus:font-medium focus:text-canvas"
       >
         Skip to content
       </a>
       <SiteHeader />
-      <main id="content">
+      <main id="content" tabIndex={-1} className="outline-none">
         <HeroSection />
         <AboutSection />
         <SkillsSection />

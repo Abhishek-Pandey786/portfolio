@@ -245,3 +245,18 @@ export const siteConfig = {
     "Software Engineer focused on Python backend, full-stack development, and AI-integrated applications.",
   copyright: "2026 Abhishek Pandey. All rights reserved.",
 };
+
+/**
+ * Section numbers for the numbered, typography-led headings. The hero and the
+ * footer are not numbered. `id` matches the section element ids in the page.
+ */
+export const sectionIndex = [
+  { id: "about", number: "01", label: "About" },
+  { id: "skills", number: "02", label: "Skills" },
+  { id: "experience", number: "03", label: "Experience" },
+  { id: "projects", number: "04", label: "Featured projects" },
+  { id: "additional-projects", number: "05", label: "Additional projects" },
+  { id: "education", number: "06", label: "Education" },
+  { id: "resume", number: "07", label: "Resume" },
+  { id: "contact", number: "08", label: "Contact" },
+] as const;
