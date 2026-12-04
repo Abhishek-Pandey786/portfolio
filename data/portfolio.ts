@@ -71,32 +71,32 @@ export const siteConfig = {
       {
         title: "Languages",
         icon: "code",
-        items: ["Python", "JavaScript", "SQL"],
+        items: ["Python", "JavaScript", "TypeScript", "Java", "SQL", "C/C++"],
       },
       {
-        title: "Backend",
+        title: "Backend & APIs",
         icon: "server",
-        items: ["FastAPI", "Node.js", "Express.js", "REST APIs"],
+        items: ["FastAPI", "Flask", "Node.js", "Express.js", "REST APIs", "JWT Authentication", "RBAC", "OOP", "Microservices Architecture"],
       },
       {
         title: "Frontend",
         icon: "layout",
-        items: ["React.js", "HTML", "CSS"],
+        items: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
       },
       {
-        title: "Databases",
+        title: "Databases & Data",
         icon: "database",
-        items: ["PostgreSQL", "MySQL", "MongoDB"],
+        items: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Firebase", "SQL Query Design", "pandas", "NumPy", "scikit-learn"],
       },
       {
-        title: "Tools",
+        title: "Tools & Infrastructure",
         icon: "wrench",
-        items: ["Git", "Docker", "Postman"],
+        items: ["Git", "GitHub", "Docker", "Docker Compose", "Postman", "Alembic", "AWS Fundamentals", "CI/CD (Basic)"],
       },
       {
-        title: "AI",
+        title: "AI & Evaluation",
         icon: "brain",
-        items: ["Gemini API", "LLM Evaluation"],
+        items: ["Gemini API", "LLM Evaluation", "Prompt Analysis", "AI-Generated Code Evaluation", "ML Classification"],
       },
     ],
   },
@@ -128,24 +128,25 @@ export const siteConfig = {
   projects: {
     title: "Backend, full-stack, and AI-integrated projects",
     description:
-      "Project work from 2024-25 spanning REST APIs, database workflows, full-stack applications, and AI service integration.",
+      "Project work spanning REST APIs, database workflows, full-stack applications, and AI service integration.",
     featured: [
       {
         title: "CampusSync",
         category: "Workflow Automation & ML Evaluation",
         description:
-          "A workflow application with REST APIs, PostgreSQL-backed workflow data, machine learning inference, Gemini-generated prediction explanations, and SLA email alerts.",
+          "A workflow application with a React frontend, FastAPI REST APIs, PostgreSQL-backed workflow data, machine learning inference, Gemini-generated prediction explanations, and SLA email alerts.",
         highlights: [
           "Implemented 29 REST API endpoints across five routers, with JWT authentication and bcrypt password hashing.",
           "Created a PostgreSQL schema covering six workflow stages and audit logging; engineered 19 workflow-data features and evaluated five scikit-learn classifiers.",
           "Logistic Regression reported 98.68% accuracy and a 0.9756 F1 score in model evaluation; these are evaluation results, not real-world operational performance claims.",
-          "Exposed ML inference through a REST endpoint and integrated Gemini 2.0 Flash to explain predictions.",
+          "Built a React frontend, exposed ML inference through a REST endpoint, and integrated Gemini 2.0 Flash to explain predictions.",
           "Configured SMTP alerts for SLA breaches and Docker Compose across three services.",
         ],
         stack: [
           "Python",
           "FastAPI",
           "PostgreSQL",
+          "React",
           "scikit-learn",
           "Gemini 2.0 Flash",
           "Docker Compose",
@@ -156,11 +157,11 @@ export const siteConfig = {
         title: "CUMA",
         category: "Full-Stack & AI Integration",
         description:
-          "React frontend with a Node.js/Express backend, a separate Python AI service, and MySQL.",
+          "CUMA (CHRIST University Multilingual AI Assistant) is a multilingual AI assistant with a React frontend, a Node.js/Express backend, a separate Python AI service, and MySQL.",
         highlights: [
           "Implemented 20 REST endpoints with JWT authentication and role-based access control across three roles.",
-          "Designed MySQL workflows for users, sessions, courses, and OTP-related processes.",
-          "Processed PDFs concurrently in 1,000-character chunks with a three-worker ThreadPoolExecutor; used exponential backoff for transient Gemini API failures.",
+          "Designed a MySQL schema for users, sessions, courses, and OTP workflows.",
+          "Implemented concurrent PDF processing with 1,000-character chunks using a three-worker ThreadPoolExecutor, and added exponential backoff for transient Gemini API failures.",
         ],
         stack: [
           "React.js",
@@ -169,6 +170,8 @@ export const siteConfig = {
           "Python",
           "MySQL",
           "Gemini API",
+          "PyPDF2",
+          "Tesseract OCR",
         ],
         repo: "https://github.com/Abhishek-Pandey786/CUMA",
       },
@@ -210,12 +213,12 @@ export const siteConfig = {
   },
   education: {
     title: "Master of Computer Applications",
-    description: "2024–2026",
+    description: "",
     items: [
       {
         title: "CHRIST University",
         type: "Education",
-        description: "Graduated 2026",
+        description: "2024–2026",
       },
     ],
   },
@@ -234,9 +237,9 @@ export const siteConfig = {
   contact: {
     title: "Let's build something together",
     description:
-      "Open to software engineering roles, internships, and project collaborations.",
+      "Open to software engineering roles.",
     availability:
-      "Currently open to full-time roles, internships, and engineering collaborations.",
+      "Reach me by email or through the links below.",
   },
   footerTagline:
     "Software Engineer focused on Python backend, full-stack development, and AI-integrated applications.",

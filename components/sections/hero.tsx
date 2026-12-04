@@ -70,7 +70,7 @@ export function HeroSection() {
           <div className="flex flex-col gap-5">
             <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.4em] text-white/50">
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
-              Available for opportunities
+              Open to software engineering roles
             </div>
             <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
               <span className="gradient-text">{siteConfig.name}</span>
@@ -88,9 +88,10 @@ export function HeroSection() {
                       <span className="whitespace-nowrap">
                         {tail}
                         {index < headlineParts.length - 1 && (
-                          <span aria-hidden="true" className="ml-1">
-                            |
-                          </span>
+                          <>
+                            {" "}
+                            <span aria-hidden="true">|</span>
+                          </>
                         )}
                       </span>
                     </span>{" "}
