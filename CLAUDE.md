@@ -9,7 +9,7 @@ Canonical URL: `https://portfolio-topaz-beta-91.vercel.app/` (Vercel).
 
 ## Stack (verified 2026-12-01; re-check `package.json` before relying on versions)
 
-- Next.js 16.2.5, App Router; all routes static (`/`, `/_not-found`, `/opengraph-image`)
+- Next.js 16.4.6, App Router; all routes static (`/`, `/_not-found`, `/opengraph-image`)
 - React 19.2.4, TypeScript strict, `@/*` path alias
 - Tailwind CSS 4 via CSS + PostCSS (no `tailwind.config` file); shadcn CSS imports
 - Framer Motion, GSAP, next-themes
@@ -98,3 +98,4 @@ Prefer existing tokens in `globals.css` over new raw colour values.
 - Do not run `npm audit fix --force`. Dependency upgrades are their own scoped task.
 - Do not install, upgrade or remove dependencies unless the task says so.
 - Do not modify the CampusSync gallery component behaviour without approval; any shared-component change must be retested on CampusSync.
+- Always start local servers with `-H 127.0.0.1` (`next start` / `next dev`) so they are not reachable from the network.
