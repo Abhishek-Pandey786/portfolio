@@ -1,13 +1,8 @@
-"use client";
-
-import { ArrowUpRight, Star } from "lucide-react";
-
-import { SectionHeading } from "@/components/section-heading";
-import { Reveal } from "@/components/motion/reveal";
-import { HoverCard } from "@/components/motion/hover-card-effect";
+import { CaseStudyView } from "@/components/sections/case-study";
 import { ProjectScreenshotGallery } from "@/components/sections/project-screenshot-gallery";
+import { SectionHeading } from "@/components/section-heading";
 import { SectionShell } from "@/components/section-shell";
-import { siteConfig } from "@/data/portfolio";
+import { sectionIndex, siteConfig } from "@/data/portfolio";
 
 const campusSyncScreenshots = [
   {
@@ -40,150 +35,108 @@ const campusSyncScreenshots = [
   },
 ];
 
+const numberFor = (id: string) =>
+  sectionIndex.find((section) => section.id === id)?.number;
+
 export function ProjectsSection() {
   return (
-    <SectionShell id="projects">
-      <Reveal>
-        <SectionHeading
-          eyebrow="Featured projects"
-          title={siteConfig.projects.title}
-          description={siteConfig.projects.description}
-          gradient
-        />
-      </Reveal>
+    <SectionShell
+      id="projects"
+      variant="editorial"
+      labelledBy="projects-title"
+    >
+      <SectionHeading
+        number={numberFor("projects")}
+        eyebrow="Featured projects"
+        title={siteConfig.projects.title}
+        description={siteConfig.projects.description}
+        id="projects-title"
+      />
 
-      <div className="mt-10 space-y-6">
-        {siteConfig.projects.featured.map((project, index) => {
-          const accent = index === 0 ? "cyan" : "violet";
-
-          return (
-            <Reveal key={project.title} delay={0.08 + index * 0.08}>
-              <HoverCard glowColor={accent}>
-                <div
-                  className={`overflow-hidden rounded-2xl border bg-gradient-to-br via-transparent p-0 ${
-                    accent === "cyan"
-                      ? "border-cyan-400/20 from-cyan-400/[0.06] to-violet-400/[0.04]"
-                      : "border-violet-400/20 from-violet-400/[0.06] to-cyan-400/[0.04]"
-                  }`}
-                >
-                <div className="p-6 md:p-8">
-                  <div
-                    className={`flex items-center gap-2 text-xs ${
-                      accent === "cyan" ? "text-accent-cyan" : "text-accent-violet"
-                    }`}
-                  >
-                    <Star className="h-3.5 w-3.5" />
-                    <span className="uppercase tracking-[0.3em]">
-                      {project.category}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-2xl font-bold text-white md:text-3xl">
-                    {project.title}
-                  </h3>
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/55">
-                    {project.description}
-                  </p>
-                  {project.title === "CampusSync" && (
-                    <ProjectScreenshotGallery
-                      projectName="CampusSync"
-                      accent="cyan"
-                      screenshots={campusSyncScreenshots}
-                    />
-                  )}
-                  <ul className="mt-6 flex flex-col gap-3">
-                    {project.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-white/70"
-                      >
-                        <span
-                          className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
-                            accent === "cyan" ? "bg-accent-cyan" : "bg-accent-violet"
-                          }`}
-                        />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-6 flex flex-wrap items-center gap-3">
-                    {project.stack.map((item) => (
-                      <span
-                        key={item}
-                        className={`skill-tag rounded-md border px-2.5 py-1 text-xs ${
-                          accent === "cyan"
-                            ? "border-cyan-400/15 bg-cyan-400/[0.06] text-cyan-300/90"
-                            : "border-violet-400/15 bg-violet-400/[0.06] text-violet-300/90"
-                        }`}
-                      >
-                        {item}
-                      </span>
-                    ))}
-                    <a
-                      className="group/link ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-white/75 transition-colors hover:text-white"
-                      href={project.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View on GitHub
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:rotate-0 -rotate-12" />
-                    </a>
-                  </div>
-                </div>
-                </div>
-              </HoverCard>
-            </Reveal>
-          );
-        })}
+      <div className="mt-16 space-y-24 md:space-y-32">
+        {siteConfig.projects.featured.map((study) => (
+          <CaseStudyView
+            key={study.slug}
+            study={study}
+            gallery={
+              study.slug === "campussync" ? (
+                <ProjectScreenshotGallery
+                  projectName="CampusSync"
+                  accent="cyan"
+                  screenshots={campusSyncScreenshots}
+                />
+              ) : undefined
+            }
+          />
+        ))}
       </div>
     </SectionShell>
   );
 }
 
+// Descriptions and stacks of the additional projects are kept in the data but
+// are not rendered: they are unverified (see CLAUDE.md).
 export function AdditionalProjectsSection() {
   return (
-    <SectionShell id="additional-projects">
-      <Reveal>
-        <SectionHeading eyebrow="Other work" title="Additional projects" />
-      </Reveal>
+    <SectionShell
+      id="additional-projects"
+      variant="editorial"
+      labelledBy="additional-projects-title"
+    >
+      <SectionHeading
+        number={numberFor("additional-projects")}
+        eyebrow="Other work"
+        title="Additional projects"
+        id="additional-projects-title"
+      />
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {siteConfig.projects.additional.map((project, index) => (
-          <Reveal key={project.title} delay={index * 0.06}>
-            <HoverCard glowColor="white">
-              <div className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-white/15">
-                <p className="text-xs uppercase tracking-[0.16em] text-white/55">
-                  {project.category}
-                </p>
-                <h3 className="mt-3 text-lg font-semibold text-white">
-                  {project.title}
-                </h3>
-                <p className="mt-2 grow text-sm leading-relaxed text-white/65">
-                  {project.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.stack.map((item) => (
-                    <span
-                      key={item}
-                      className="skill-tag rounded-md border border-white/8 bg-white/[0.04] px-2.5 py-1 text-xs text-white/65"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
+      <table className="mt-10 w-full max-w-3xl border-collapse text-left">
+        <caption className="sr-only">
+          Additional projects, each with a link to its repository
+        </caption>
+        <thead>
+          <tr className="border-b border-line">
+            <th
+              scope="col"
+              className="py-3 pr-6 font-mono text-label font-normal uppercase text-fg-subtle"
+            >
+              Project
+            </th>
+            <th
+              scope="col"
+              className="py-3 font-mono text-label font-normal uppercase text-fg-subtle"
+            >
+              Repository
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {siteConfig.projects.additional.map((project) => (
+            <tr key={project.title} className="border-b border-line">
+              <th
+                scope="row"
+                className="py-2 pr-6 text-body font-medium text-fg"
+              >
+                {project.title}
+              </th>
+              <td className="py-2">
                 <a
-                  className="group/link mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-white/65 transition-colors hover:text-white"
                   href={project.repo}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-small text-fg underline decoration-line underline-offset-4 hover:text-signal hover:decoration-signal"
                 >
                   GitHub
-                  <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover/link:rotate-0 -rotate-12" />
+                  <span className="sr-only">
+                    {" "}
+                    repository for {project.title} (opens in a new tab)
+                  </span>
                 </a>
-              </div>
-            </HoverCard>
-          </Reveal>
-        ))}
-      </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </SectionShell>
   );
 }

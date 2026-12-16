@@ -28,9 +28,8 @@ export function SectionHeading({
     return (
       <div className={cn("max-w-3xl", className)}>
         <p className="font-mono text-label uppercase text-fg-subtle">
-          <span className="text-signal">{number}</span>
-          <span aria-hidden="true"> / </span>{" "}
-          {eyebrow}
+          <span className="text-signal">{number}</span>{" "}
+          <span aria-hidden="true">/</span> {eyebrow}
         </p>
         <h2 id={id} className="mt-4 text-h2 font-semibold text-fg">
           {title}

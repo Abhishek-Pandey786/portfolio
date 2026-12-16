@@ -1,3 +1,48 @@
+/** One labelled fact in a case study. Only facts documented in CLAUDE.md or supplied by the owner. */
+export type Spec = { label: string; value: string };
+
+/** A box in an architecture diagram. Keep labels short; the layout is left to right. */
+export type ArchNode = {
+  id: string;
+  label: string;
+  kind: "client" | "service" | "store" | "external";
+};
+
+/** A directed connection between two nodes (by id), with an optional label. */
+export type ArchEdge = { from: string; to: string; label?: string };
+
+/** Owner-supplied architecture facts for one project. */
+export type Architecture = {
+  nodes: ArchNode[];
+  edges: ArchEdge[];
+  caption: string;
+};
+
+/** Owner-written note ("what I'd do differently"). Never write this on the owner's behalf. */
+export type Reflection = { body: string };
+
+/**
+ * Gate for content that needs the owner's confirmation. Only `"confirmed"`
+ * values render; anything else is ignored, so unconfirmed diagrams and notes
+ * can never reach production.
+ */
+export type Confirmed<T> = { status: "confirmed" | "placeholder"; value: T };
+
+export type CaseStudy = {
+  slug: "campussync" | "cuma";
+  /** Selects the small project marker colour (CampusSync cyan, CUMA violet). */
+  marker: "campussync" | "cuma";
+  title: string;
+  category: string;
+  description: string;
+  highlights: string[];
+  stack: string[];
+  repo: string;
+  specs: Spec[];
+  architecture?: Confirmed<Architecture>;
+  reflection?: Confirmed<Reflection>;
+};
+
 export const siteConfig = {
   name: "Abhishek Pandey",
   siteUrl: "https://portfolio-topaz-beta-91.vercel.app/",
@@ -152,7 +197,35 @@ export const siteConfig = {
           "Docker Compose",
         ],
         repo: "https://github.com/Abhishek-Pandey786/campus-sync-wokflow-automation",
-      },
+        slug: "campussync",
+        marker: "campussync",
+        // Every spec below is a fact listed under "CampusSync" in CLAUDE.md.
+        specs: [
+          { label: "REST API", value: "29 endpoints across 5 routers" },
+          { label: "Authentication", value: "JWT and bcrypt" },
+          {
+            label: "Database",
+            value: "PostgreSQL schema for 6 workflow stages, with audit logging",
+          },
+          { label: "ML features", value: "19 engineered features" },
+          {
+            label: "Models compared",
+            value: "5 classifiers; best: Logistic Regression",
+          },
+          {
+            label: "Offline evaluation",
+            value:
+              "Logistic Regression: 98.68% accuracy, F1 0.9756. An evaluation result, not an operational or business outcome.",
+          },
+          { label: "ML inference", value: "Exposed through a REST endpoint" },
+          {
+            label: "Explanations",
+            value: "Gemini 2.0 Flash explains predictions",
+          },
+          { label: "Alerts", value: "SMTP alerts for SLA breaches" },
+          { label: "Containers", value: "Docker Compose, 3 services" },
+        ],
+      } satisfies CaseStudy,
       {
         title: "CUMA",
         category: "Full-Stack & AI Integration",
@@ -174,7 +247,30 @@ export const siteConfig = {
           "Tesseract OCR",
         ],
         repo: "https://github.com/Abhishek-Pandey786/CUMA",
-      },
+        slug: "cuma",
+        marker: "cuma",
+        // Every spec below is a fact listed under "CUMA" in CLAUDE.md.
+        specs: [
+          { label: "REST API", value: "20 endpoints" },
+          {
+            label: "Access control",
+            value: "JWT authentication and role-based access control across 3 roles",
+          },
+          {
+            label: "Database",
+            value: "MySQL schema for users, sessions, courses and OTP workflows",
+          },
+          {
+            label: "PDF processing",
+            value: "Concurrent, in 1,000-character chunks",
+          },
+          { label: "Concurrency", value: "ThreadPoolExecutor with 3 workers" },
+          {
+            label: "Resilience",
+            value: "Exponential backoff for transient Gemini API failures",
+          },
+        ],
+      } satisfies CaseStudy,
     ],
     additional: [
       {
