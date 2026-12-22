@@ -27,7 +27,7 @@ variables.
 - React
 - TypeScript (strict mode)
 - Tailwind CSS
-- Framer Motion (scroll reveal, hover and menu animations) and GSAP (hero background glow)
+- Framer Motion (scroll reveals, header and section-index motion)
 - next-themes (theme provider), lucide-react (icons)
 - Radix UI `Slot` and class-variance-authority for the shared Button component
 - Fonts: Space Grotesk and JetBrains Mono, loaded through `next/font`
