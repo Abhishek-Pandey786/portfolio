@@ -55,12 +55,6 @@ export const siteConfig = {
   location: "India / Remote",
   tagline:
     "Software Engineer focused on Python backend and API development, full-stack applications, database integration, and practical AI service integration.",
-  heroTitles: [
-    "Software Engineer",
-    "Python Backend & APIs",
-    "Full-Stack Development",
-    "AI-Integrated Applications",
-  ],
   heroStatline:
     "Software Engineer | Python Backend & Full-Stack Development | AI-Integrated Applications",
   navigation: [
@@ -80,17 +74,9 @@ export const siteConfig = {
     email: "mailto:abhipa233@gmail.com",
     emailLabel: "abhipa233@gmail.com",
   },
-  stats: [
-    { value: "Python", label: "Backend & API development" },
-    { value: "React + Node", label: "Full-stack applications" },
-    { value: "SQL", label: "PostgreSQL and MySQL" },
-    { value: "Gemini API", label: "AI service integration" },
-  ],
   about: {
     eyebrow: "About me",
     title: "Software Engineer focused on backend and full-stack development",
-    terminalLine:
-      "$ focus --backend=python --full-stack --ai-integrations",
     description:
       "I build Python backends and APIs, full-stack applications with database integrations, and practical features that connect applications to AI services.",
     highlights: [
