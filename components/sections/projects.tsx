@@ -77,7 +77,7 @@ export function ProjectsSection() {
 }
 
 // Descriptions and stacks of the additional projects are kept in the data but
-// are not rendered: they are unverified (see CLAUDE.md).
+// are not rendered: they are unverified. Do not add claims without verification.
 export function AdditionalProjectsSection() {
   return (
     <SectionShell

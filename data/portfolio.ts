@@ -1,4 +1,4 @@
-/** One labelled fact in a case study. Only facts documented in CLAUDE.md or supplied by the owner. */
+/** One labelled fact in a case study. Claims here are limited to what has been checked against the project repositories; do not add claims without verification. */
 export type Spec = { label: string; value: string };
 
 /** A box in an architecture diagram. Keep labels short; the layout is left to right. */
@@ -131,7 +131,7 @@ export const siteConfig = {
         icon: "server",
         items: [
           { name: "FastAPI", usedIn: ["CampusSync"] },
-          { name: "Flask", usedIn: ["Education Platform", "TheraScape"] },
+          { name: "Flask", usedIn: ["CUMA", "Education Platform", "TheraScape"] },
           { name: "Node.js", usedIn: ["CUMA"] },
           { name: "Express.js", usedIn: ["CUMA"] },
           { name: "REST APIs", usedIn: ["CampusSync", "CUMA", "Education Platform"] },
@@ -247,7 +247,7 @@ export const siteConfig = {
         repo: "https://github.com/Abhishek-Pandey786/campus-sync-wokflow-automation",
         slug: "campussync",
         marker: "campussync",
-        // Every spec below is a fact listed under "CampusSync" in CLAUDE.md.
+        // Claims here are limited to what has been checked against the project repositories; do not add claims without verification.
         specs: [
           { label: "REST API", value: "30+ endpoints across 5 routers" },
           { label: "Authentication", value: "JWT and bcrypt" },
@@ -297,7 +297,7 @@ export const siteConfig = {
         repo: "https://github.com/Abhishek-Pandey786/CUMA",
         slug: "cuma",
         marker: "cuma",
-        // Every spec below is a fact listed under "CUMA" in CLAUDE.md.
+        // Claims here are limited to what has been checked against the project repositories; do not add claims without verification.
         specs: [
           { label: "REST API", value: "20+ REST endpoints" },
           {
