@@ -176,7 +176,6 @@ export const siteConfig = {
           { name: "Docker", usedIn: ["CampusSync"] },
           { name: "Docker Compose", usedIn: ["CampusSync", "Education Platform"] },
           { name: "Postman" },
-          { name: "Alembic" },
           { name: "AWS Fundamentals" },
           { name: "CI/CD (Basic)" },
         ],
@@ -228,13 +227,13 @@ export const siteConfig = {
         title: "CampusSync",
         category: "Workflow Automation & ML Evaluation",
         description:
-          "A workflow application with a React frontend, FastAPI REST APIs, PostgreSQL-backed workflow data, machine learning inference, Gemini-generated prediction explanations, and SLA email alerts.",
+          "A workflow application with a React frontend, FastAPI REST APIs, PostgreSQL-backed workflow data, machine learning inference, Gemini-generated prediction explanations, and ML risk-based alerting with scan and escalation endpoints.",
         highlights: [
-          "Implemented 29 REST API endpoints across five routers, with JWT authentication and bcrypt password hashing.",
+          "Implemented 30+ REST API endpoints across five routers, with JWT authentication and bcrypt password hashing.",
           "Created a PostgreSQL schema covering six workflow stages and audit logging; engineered 19 workflow-data features and evaluated five scikit-learn classifiers.",
           "Logistic Regression reported 98.68% accuracy and a 0.9756 F1 score in model evaluation; these are evaluation results, not real-world operational performance claims.",
           "Built a React frontend, exposed ML inference through a REST endpoint, and integrated Gemini 2.0 Flash to explain predictions.",
-          "Configured SMTP alerts for SLA breaches and Docker Compose across three services.",
+          "Configured ML risk-based alerting with scan and escalation endpoints and Docker Compose across three services.",
         ],
         stack: [
           "Python",
@@ -250,7 +249,7 @@ export const siteConfig = {
         marker: "campussync",
         // Every spec below is a fact listed under "CampusSync" in CLAUDE.md.
         specs: [
-          { label: "REST API", value: "29 endpoints across 5 routers" },
+          { label: "REST API", value: "30+ endpoints across 5 routers" },
           { label: "Authentication", value: "JWT and bcrypt" },
           {
             label: "Database",
@@ -271,7 +270,7 @@ export const siteConfig = {
             label: "Explanations",
             value: "Gemini 2.0 Flash explains predictions",
           },
-          { label: "Alerts", value: "SMTP alerts for SLA breaches" },
+          { label: "Alerts", value: "ML risk-based alerting with scan and escalation endpoints" },
           { label: "Containers", value: "Docker Compose, 3 services" },
         ],
       } satisfies CaseStudy,
@@ -279,11 +278,11 @@ export const siteConfig = {
         title: "CUMA",
         category: "Full-Stack & AI Integration",
         description:
-          "CUMA (CHRIST University Multilingual AI Assistant) is a multilingual AI assistant with a React frontend, a Node.js/Express backend, a separate Python AI service, and MySQL.",
+          "CUMA (CHRIST University Multilingual AI Assistant) is a multilingual AI assistant with a React frontend, a Node.js/Express backend, and MySQL, plus a separate Flask service for AI-assisted PDF translation, called directly from the React app.",
         highlights: [
-          "Implemented 20 REST endpoints with JWT authentication and role-based access control across three roles.",
-          "Designed a MySQL schema for users, sessions, courses, and OTP workflows.",
-          "Implemented concurrent PDF processing with 1,000-character chunks using a three-worker ThreadPoolExecutor, and added exponential backoff for transient Gemini API failures.",
+          "Implemented 20+ REST endpoints with OTP email verification and JWT-secured password reset.",
+          "Implemented MySQL-backed user and OTP workflows.",
+          "Implemented concurrent PDF translation with chunking, retry/backoff and an OCR fallback.",
         ],
         stack: [
           "React.js",
@@ -300,14 +299,14 @@ export const siteConfig = {
         marker: "cuma",
         // Every spec below is a fact listed under "CUMA" in CLAUDE.md.
         specs: [
-          { label: "REST API", value: "20 endpoints" },
+          { label: "REST API", value: "20+ REST endpoints" },
           {
-            label: "Access control",
-            value: "JWT authentication and role-based access control across 3 roles",
+            label: "Authentication",
+            value: "OTP email verification and JWT-secured password reset",
           },
           {
             label: "Database",
-            value: "MySQL schema for users, sessions, courses and OTP workflows",
+            value: "MySQL-backed user and OTP workflows",
           },
           {
             label: "PDF processing",
@@ -334,8 +333,8 @@ export const siteConfig = {
         title: "TheraScape",
         category: "AI Wellness Platform",
         description:
-          "API-driven application integrating AI-assisted conversational workflows with JWT authentication.",
-        stack: ["Spring Boot", "Flask", "MongoDB", "JWT"],
+          "Flask backend with Gemini via LangChain and a Unity VR client.",
+        stack: ["Flask", "Gemini", "LangChain", "Unity"],
         repo: "https://github.com/Abhishek-Pandey786/therascape-ai-therapy-assistant",
       },
       {
@@ -350,7 +349,7 @@ export const siteConfig = {
         title: "Punch It",
         category: "Desktop Application",
         description:
-          "MVC desktop application for attendance management with prediction logic and CSV export.",
+          "Java 21 / JavaFX desktop app with SQLite and calculators.",
         stack: ["Java", "JavaFX", "SQLite", "Maven"],
         repo: "https://github.com/Abhishek-Pandey786/punch-it",
       },
