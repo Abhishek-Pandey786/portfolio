@@ -35,14 +35,16 @@ const campusSyncScreenshots = [
   },
 ];
 
-const numberFor = (id: string) =>
-  sectionIndex.find((section) => section.id === id)?.number;
+const numberFor = (id: string) => {
+  const number = sectionIndex.find((section) => section.id === id)?.number;
+  if (!number) throw new Error(`No section number for "${id}"`);
+  return number;
+};
 
 export function ProjectsSection() {
   return (
     <SectionShell
       id="projects"
-      variant="editorial"
       labelledBy="projects-title"
     >
       <SectionHeading
@@ -80,7 +82,6 @@ export function AdditionalProjectsSection() {
   return (
     <SectionShell
       id="additional-projects"
-      variant="editorial"
       labelledBy="additional-projects-title"
     >
       <SectionHeading

@@ -12,7 +12,7 @@ const links = [
 
 export function ContactSection() {
   return (
-    <SectionShell id="contact" variant="editorial" labelledBy="contact-title">
+    <SectionShell id="contact" labelledBy="contact-title">
       <SectionHeading
         number="08"
         eyebrow="Contact"

@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/portfolio";
 
 export function EducationSection() {
   return (
-    <SectionShell id="education" variant="editorial" labelledBy="education-title">
+    <SectionShell id="education" labelledBy="education-title">
       <SectionHeading
         number="06"
         eyebrow="Education"

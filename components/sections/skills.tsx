@@ -12,7 +12,7 @@ function orderItems(items: SkillItem[]): SkillItem[] {
 
 export function SkillsSection() {
   return (
-    <SectionShell id="skills" variant="editorial" labelledBy="skills-title">
+    <SectionShell id="skills" labelledBy="skills-title">
       <SectionHeading
         number="02"
         eyebrow="Tech stack"

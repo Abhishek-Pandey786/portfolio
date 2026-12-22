@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/portfolio";
 
 export function ExperienceSection() {
   return (
-    <SectionShell id="experience" variant="editorial" labelledBy="experience-title">
+    <SectionShell id="experience" labelledBy="experience-title">
       <SectionHeading
         number="03"
         eyebrow="Experience"

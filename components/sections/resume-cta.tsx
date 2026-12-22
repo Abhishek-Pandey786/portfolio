@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/portfolio";
 
 export function ResumeCtaSection() {
   return (
-    <SectionShell id="resume" variant="editorial" labelledBy="resume-title">
+    <SectionShell id="resume" labelledBy="resume-title">
       <SectionHeading
         number="07"
         eyebrow="Resume"
