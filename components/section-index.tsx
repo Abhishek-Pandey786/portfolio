@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 import { useActiveSection } from "@/components/use-active-section";
 import { sectionIndex } from "@/data/portfolio";
@@ -17,7 +12,6 @@ import { sectionIndex } from "@/data/portfolio";
  */
 export function SectionIndex() {
   const active = useActiveSection();
-  const calm = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
 
@@ -31,13 +25,12 @@ export function SectionIndex() {
           aria-hidden="true"
           className="absolute bottom-0 right-0 top-0 w-px bg-line"
         />
-        {calm ? null : (
-          <motion.span
-            aria-hidden="true"
-            style={{ scaleY: fill }}
-            className="absolute bottom-0 right-0 top-0 w-px origin-top bg-signal"
-          />
-        )}
+        {/* Always rendered (same markup on server and client); hidden by CSS under reduced motion. */}
+        <motion.span
+          aria-hidden="true"
+          style={{ scaleY: fill }}
+          className="absolute bottom-0 right-0 top-0 w-px origin-top bg-signal motion-reduce:hidden"
+        />
         <ul className="relative">
           {sectionIndex.map((s) => {
             const isActive = active === s.id;
