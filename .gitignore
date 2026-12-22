@@ -48,3 +48,6 @@ antigravity.md
 # Local assistant notes and status (kept on disk, not in the public repo)
 CLAUDE.md
 PROJECT_STATUS.md
+
+# Editor settings (kept locally)
+.vscode/
