@@ -54,8 +54,6 @@ export function CaseStudyView({ study, gallery }: Props) {
             {study.description}
           </p>
 
-          {gallery ? <div className="mt-8">{gallery}</div> : null}
-
           <h4 className="mt-12 font-mono text-label uppercase text-fg-subtle">
             Key facts
           </h4>
@@ -112,6 +110,9 @@ export function CaseStudyView({ study, gallery }: Props) {
           ) : null}
         </div>
       </div>
+
+      {/* Screenshots use the full content width, in their own row. */}
+      {gallery ? <div className="mt-12">{gallery}</div> : null}
     </article>
   );
 }
