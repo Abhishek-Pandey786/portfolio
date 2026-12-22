@@ -23,7 +23,6 @@ export default function Home() {
         Skip to content
       </a>
       <SiteHeader />
-      <SectionIndex />
       <main id="content" tabIndex={-1} className="outline-none">
         <HeroSection />
         <AboutSection />
@@ -35,6 +34,8 @@ export default function Home() {
         <ResumeCtaSection />
         <ContactSection />
       </main>
+      {/* After main in the DOM so keyboard users reach the content first; fixed in place by CSS. */}
+      <SectionIndex />
       <FooterSection />
     </div>
   );
