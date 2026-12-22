@@ -27,15 +27,26 @@ export function SectionHeading({
   if (number) {
     return (
       <div className={cn("max-w-3xl", className)}>
-        <p className="font-mono text-label uppercase text-fg-subtle">
-          <span className="text-signal">{number}</span>{" "}
-          <span aria-hidden="true">/</span> {eyebrow}
+        <p className="overflow-hidden font-mono text-label uppercase text-fg-subtle">
+          <span data-m="mask" className="block">
+            <span className="text-signal">{number}</span>{" "}
+            <span aria-hidden="true">/</span> {eyebrow}
+          </span>
         </p>
         <h2 id={id} className="mt-4 text-h2 font-semibold text-fg">
-          {title}
+          {/* Mask reveal: the text rises from behind a clipped line box. */}
+          <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+            <span data-m="mask" className="block">
+              {title}
+            </span>
+          </span>
         </h2>
         {description ? (
-          <p className="mt-5 max-w-2xl text-body text-fg-muted">
+          <p
+            data-m="rise"
+            data-m-y="12"
+            className="mt-5 max-w-2xl text-body text-fg-muted"
+          >
             {description}
           </p>
         ) : null}

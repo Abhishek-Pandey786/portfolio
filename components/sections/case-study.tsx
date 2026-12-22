@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { ArchitectureDiagram } from "@/components/sections/architecture-diagram";
+import { Rule } from "@/components/rule";
 import type { CaseStudy } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -24,8 +25,9 @@ export function CaseStudyView({ study, gallery }: Props) {
 
   return (
     <article aria-labelledby={titleId}>
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
-        <header className="min-w-0 lg:col-span-4">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+        {/* Title and meta stay in view (desktop) while the facts scroll beside them. */}
+        <header className="min-w-0 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
           <p className="flex items-center gap-3 font-mono text-label uppercase text-fg-subtle">
             <span
               aria-hidden="true"
@@ -40,50 +42,61 @@ export function CaseStudyView({ study, gallery }: Props) {
             href={study.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-11 items-center text-small text-fg underline decoration-line underline-offset-4 hover:text-signal hover:decoration-signal"
+            className="link-draw mt-4 inline-flex min-h-11 items-center text-small text-fg underline decoration-line underline-offset-4 hover:text-signal"
           >
             View on GitHub
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </header>
-        <p className="min-w-0 text-lead text-fg lg:col-span-8">
-          {study.description}
-        </p>
-      </div>
-
-      {gallery ? <div className="mt-6">{gallery}</div> : null}
-
-      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <div className="min-w-0 lg:col-span-4">
-          <h4 className="font-mono text-label uppercase text-fg-subtle">
-            Key facts
-          </h4>
-          <dl className="mt-4 border-b border-line">
-            {facts.map((fact) => (
-              <div key={fact.label} className="border-t border-line py-3">
-                <dt className="font-mono text-label uppercase text-fg-subtle">
-                  {fact.label}
-                </dt>
-                <dd className="mt-1 text-small text-fg">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
 
         <div className="min-w-0 lg:col-span-8">
-          <h4 className="font-mono text-label uppercase text-fg-subtle">
+          <p data-m="rise" className="text-lead text-fg">
+            {study.description}
+          </p>
+
+          {gallery ? <div className="mt-8">{gallery}</div> : null}
+
+          <h4 className="mt-12 font-mono text-label uppercase text-fg-subtle">
+            Key facts
+          </h4>
+          <div className="relative mt-4">
+            <dl data-m-stagger className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+              {facts.map((fact) => (
+                <div
+                  key={fact.label}
+                  data-m="rise"
+                  data-m-y="12"
+                  className="relative min-w-0 py-3"
+                >
+                  <Rule />
+                  <dt className="font-mono text-label uppercase text-fg-subtle">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 text-small text-fg">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <Rule edge="bottom" />
+          </div>
+
+          <h4 className="mt-12 font-mono text-label uppercase text-fg-subtle">
             What I built
           </h4>
-          <ul className="mt-4 border-b border-line">
-            {study.highlights.map((item) => (
-              <li
-                key={item}
-                className="border-t border-line py-4 text-body text-fg-muted"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
+          <div className="relative mt-4">
+            <ul data-m-stagger>
+              {study.highlights.map((item) => (
+                <li
+                  key={item}
+                  data-m="rise"
+                  className="relative py-4 text-body text-fg-muted"
+                >
+                  <Rule />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Rule edge="bottom" />
+          </div>
 
           <ArchitectureDiagram architecture={study.architecture} name={study.title} />
 

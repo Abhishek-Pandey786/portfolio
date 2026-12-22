@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { Rule } from "@/components/rule";
 import { cn } from "@/lib/utils";
 
 type SectionShellProps = {
@@ -30,10 +31,11 @@ export function SectionShell({
         id={id}
         aria-labelledby={labelledBy}
         className={cn(
-          "relative scroll-mt-20 border-t border-line px-6 py-24 md:px-10 md:py-32 lg:px-16",
+          "relative scroll-mt-20 px-6 py-24 md:px-10 md:py-32 lg:px-16",
           className
         )}
       >
+        <Rule />
         <div className="mx-auto w-full max-w-6xl">{children}</div>
       </section>
     );

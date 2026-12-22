@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/data/portfolio";
 import "./globals.css";
@@ -9,6 +10,8 @@ const displayFont = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
 });
+
+const motionGate = `(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js");setTimeout(function(){if(d.dataset.motion!=="ready")d.classList.remove("js")},4000)})()`;
 
 const monoFont = JetBrains_Mono({
   variable: "--font-mono",
@@ -60,9 +63,13 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${displayFont.variable} ${monoFont.variable} h-full antialiased`}
     >
+      <head>
+        {/* Hides reveal targets before first paint, only when JS runs and motion is allowed. */}
+        <script dangerouslySetInnerHTML={{ __html: motionGate }} />
+      </head>
       <body className="min-h-full bg-canvas text-fg">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </ThemeProvider>
       </body>
     </html>

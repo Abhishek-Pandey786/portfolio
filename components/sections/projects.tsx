@@ -110,9 +110,9 @@ export function AdditionalProjectsSection() {
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody data-m-stagger>
           {siteConfig.projects.additional.map((project) => (
-            <tr key={project.title} className="border-b border-line">
+            <tr key={project.title} data-m="fade" className="border-b border-line">
               <th
                 scope="row"
                 className="py-2 pr-6 text-body font-medium text-fg"
@@ -124,7 +124,7 @@ export function AdditionalProjectsSection() {
                   href={project.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-small text-fg underline decoration-line underline-offset-4 hover:text-signal hover:decoration-signal"
+                  className="link-draw inline-flex min-h-11 items-center text-small text-fg underline decoration-line underline-offset-4 hover:text-signal"
                 >
                   GitHub
                   <span className="sr-only">

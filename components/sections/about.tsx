@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { Rule } from "@/components/rule";
 import { SectionHeading } from "@/components/section-heading";
 import { SectionShell } from "@/components/section-shell";
 import { siteConfig } from "@/data/portfolio";
@@ -23,18 +24,22 @@ export function AboutSection() {
             width={1024}
             height={1536}
             sizes="(min-width: 1024px) 320px, 70vw"
+            data-m="fade"
             className="mt-10 aspect-[4/5] w-full max-w-xs object-cover object-[50%_20%]"
           />
         </div>
 
         <div className="min-w-0 lg:col-span-7 lg:pt-3">
-          <p className="max-w-2xl text-lead text-fg">{about.description}</p>
-          <ul className="mt-12 border-b border-line">
+          <p data-m="rise" className="max-w-2xl text-lead text-fg">{about.description}</p>
+          <div className="relative mt-12">
+          <ul data-m-stagger>
             {about.highlights.map((item) => (
               <li
                 key={item.title}
-                className="grid grid-cols-1 gap-2 border-t border-line py-6 md:grid-cols-12 md:gap-8"
+                data-m="rise"
+                className="relative grid grid-cols-1 gap-2 py-6 md:grid-cols-12 md:gap-8"
               >
+                <Rule />
                 <h3 className="text-h3 font-semibold text-fg md:col-span-5">
                   {item.title}
                 </h3>
@@ -44,6 +49,8 @@ export function AboutSection() {
               </li>
             ))}
           </ul>
+          <Rule edge="bottom" />
+          </div>
         </div>
       </div>
     </SectionShell>

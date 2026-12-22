@@ -1,3 +1,4 @@
+import { Rule } from "@/components/rule";
 import { SectionHeading } from "@/components/section-heading";
 import { SectionShell } from "@/components/section-shell";
 import { siteConfig } from "@/data/portfolio";
@@ -12,14 +13,20 @@ export function ResumeCtaSection() {
         id="resume-title"
       />
 
-      <div className="mt-12 flex flex-col gap-6 border-y border-line py-6 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-xl text-body text-fg-muted">
+      <div
+        data-m-stagger
+        className="relative mt-12 flex flex-col gap-6 py-6 md:flex-row md:items-center md:justify-between"
+      >
+        <Rule />
+        <Rule edge="bottom" />
+        <p data-m="rise" className="max-w-xl text-body text-fg-muted">
           {siteConfig.resume.description}
         </p>
         <a
           href={siteConfig.resume.url}
           download
-          className="inline-flex min-h-11 shrink-0 items-center self-start text-body font-medium text-signal underline underline-offset-4 hover:text-fg md:self-auto"
+          data-m="rise"
+          className="link-draw inline-flex min-h-11 shrink-0 items-center self-start text-body font-medium text-signal underline underline-offset-4 hover:text-fg md:self-auto"
         >
           Download PDF
         </a>

@@ -9,12 +9,12 @@ export function FooterSection() {
           <p className="mt-1 text-fg-subtle">{siteConfig.footerTagline}</p>
         </div>
         <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-2">
+          <ul className="flex flex-wrap gap-x-5">
             {siteConfig.navigation.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="inline-flex min-h-11 items-center pr-3 hover:text-fg hover:underline"
+                  className="link-draw inline-flex min-h-11 items-center hover:text-fg"
                 >
                   {item.label}
                 </a>

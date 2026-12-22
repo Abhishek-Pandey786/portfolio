@@ -2,14 +2,41 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "framer-motion";
 
+import { useActiveSection } from "@/components/use-active-section";
 import { siteConfig } from "@/data/portfolio";
 
 const MENU_ID = "site-menu";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const active = useActiveSection();
+  const calm = useReducedMotion();
+  const { scrollY } = useScroll();
+
+  // Hide on scroll down, return on scroll up. Never hidden while the menu is
+  // open, near the top, or while keyboard focus is inside the header.
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    setScrolled(latest > 8);
+    if (open || latest < 80) {
+      setHidden(false);
+    } else if (latest > previous + 2) {
+      if (!headerRef.current?.contains(document.activeElement)) setHidden(true);
+    } else if (latest < previous - 2) {
+      setHidden(false);
+    }
+  });
 
   // Escape closes the menu and returns focus to the button that opened it.
   useEffect(() => {
@@ -35,7 +62,16 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas">
+    <motion.header
+      ref={headerRef}
+      animate={{ y: hidden && !calm ? "-100%" : "0%" }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      onFocusCapture={() => setHidden(false)}
+      className={
+        "sticky top-0 z-40 border-b border-line " +
+        (scrolled ? "bg-canvas/85 backdrop-blur-md" : "bg-canvas")
+      }
+    >
       <div className="px-6 py-2 md:px-10 lg:px-16">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
           <Link
@@ -51,9 +87,18 @@ export function SiteHeader() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-11 items-center px-3 text-small text-fg-muted underline-offset-8 decoration-signal hover:text-fg hover:underline"
+                    aria-current={active === item.href.slice(1) ? "true" : undefined}
+                    className="relative inline-flex min-h-11 items-center px-3 text-small text-fg-muted hover:text-fg aria-[current=true]:text-fg"
                   >
                     {item.label}
+                    {active === item.href.slice(1) ? (
+                      <motion.span
+                        layoutId="nav-underline"
+                        aria-hidden="true"
+                        className="absolute inset-x-3 bottom-2 h-px bg-signal"
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    ) : null}
                   </Link>
                 </li>
               ))}
@@ -66,7 +111,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls={MENU_ID}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-fg-subtle px-4 text-small font-medium text-fg hover:border-signal hover:text-signal lg:hidden"
+            className="btn-lift inline-flex min-h-11 min-w-11 items-center justify-center border border-fg-subtle px-4 text-small font-medium text-fg hover:border-signal hover:text-signal lg:hidden"
           >
             {open ? "Close" : "Menu"}
           </button>
@@ -93,6 +138,6 @@ export function SiteHeader() {
           ))}
         </ul>
       </nav>
-    </header>
+    </motion.header>
   );
 }

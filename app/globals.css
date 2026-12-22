@@ -392,3 +392,114 @@
     transform: none;
   }
 }
+
+/* ── Motion (R4) ─────────────────────────────────────────────── */
+/*
+ * Initial states for scroll and load reveals. They apply only when the `js`
+ * class is on <html>: a head script adds it (never when the visitor prefers
+ * reduced motion) and removes it again if the motion engine does not start.
+ * Without JS, or with reduced motion, nothing is ever hidden.
+ * Framer Motion (components/motion/motion-provider.tsx) plays the reveals.
+ */
+.js [data-m="rise"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.js [data-m="fade"] {
+  opacity: 0;
+}
+.js [data-m="mask"] {
+  transform: translateY(100%);
+}
+.js [data-m="line"] {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Underline that draws in on hover and keyboard focus (transform only). */
+.link-draw {
+  position: relative;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.45em;
+  height: 1px;
+  background: var(--color-signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Buttons: 2px lift, amber shadow faded in with opacity, pressed state. */
+.btn-lift {
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: 0 8px 18px -8px var(--color-signal);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.btn-lift:hover,
+.btn-lift:focus-visible {
+  transform: translateY(-2px);
+}
+.btn-lift:hover::after,
+.btn-lift:focus-visible::after {
+  opacity: 0.7;
+}
+.btn-lift:active {
+  transform: translateY(0);
+}
+.btn-lift:active::after {
+  opacity: 0;
+}
+
+/* Arrow that nudges 4px on hover or focus of its row. */
+.nudge {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nudge-host:hover .nudge,
+.nudge-host:focus-visible .nudge {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-m] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .link-draw::after,
+  .btn-lift,
+  .btn-lift::after,
+  .nudge {
+    transition: none;
+  }
+  .btn-lift:hover,
+  .btn-lift:focus-visible,
+  .nudge-host:hover .nudge,
+  .nudge-host:focus-visible .nudge {
+    transform: none;
+  }
+}
+
+@media print {
+  .js [data-m] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
