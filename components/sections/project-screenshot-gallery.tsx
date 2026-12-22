@@ -27,8 +27,14 @@ export function ProjectScreenshotGallery({
   const activeScreenshot = screenshots[activeIndex];
   const accentClasses =
     accent === "cyan"
-      ? "border-cyan-400/25 text-accent-cyan"
-      : "border-violet-400/25 text-accent-violet";
+      ? "border-marker-campussync/40 text-marker-campussync"
+      : "border-marker-cuma/40 text-marker-cuma";
+
+  // One fixed frame for every image (the average ratio), so the height never
+  // changes when the active image does. Images are contained inside it.
+  const frameRatio =
+    screenshots.reduce((sum, s) => sum + s.width / s.height, 0) /
+    screenshots.length;
 
   const move = (direction: -1 | 1) => {
     setActiveIndex(
@@ -37,46 +43,72 @@ export function ProjectScreenshotGallery({
     );
   };
 
+  const arrowClasses = `inline-flex h-11 w-11 items-center justify-center rounded-lg border bg-surface hover:bg-line ${accentClasses}`;
+
   return (
     <section
       aria-label={`${projectName} application screenshots`}
-      className="mt-6 min-w-0 max-w-full"
+      className="min-w-0 max-w-full"
     >
-      <figure className="min-w-0 overflow-hidden rounded-xl border border-white/10 bg-black/30">
-        <Image
-          src={activeScreenshot.src}
-          alt={activeScreenshot.alt}
-          width={activeScreenshot.width}
-          height={activeScreenshot.height}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1152px"
-          priority={activeIndex === 0}
-          className="block h-auto w-full"
-        />
+      <figure className="min-w-0 overflow-hidden rounded-xl border border-line bg-surface">
+        {/* All images are stacked; only the active one is visible, so a change is an opacity crossfade. */}
+        <div
+          className="relative w-full overflow-hidden"
+          style={{ aspectRatio: frameRatio }}
+        >
+          {screenshots.map((screenshot, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <Image
+                key={screenshot.src}
+                src={screenshot.src}
+                alt={isActive ? screenshot.alt : ""}
+                aria-hidden={isActive ? undefined : true}
+                fill
+                sizes="(max-width: 1200px) 100vw, 1152px"
+                className={`object-contain transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+                  isActive ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            );
+          })}
+        </div>
         <figcaption
           aria-live="polite"
           aria-atomic="true"
-          className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3 text-sm"
+          className="border-t border-line px-4 py-3 text-small"
         >
-          <span className="min-w-0 text-white/70">{activeScreenshot.label}</span>
-          <span className="shrink-0 text-xs text-white/45">
-            {activeIndex + 1} / {screenshots.length}
+          <span className="flex items-center justify-between gap-3">
+            <span className="min-w-0 text-fg-muted">{activeScreenshot.label}</span>
+            <span className="shrink-0 text-label text-fg-subtle">
+              {activeIndex + 1} / {screenshots.length}
+            </span>
           </span>
+          {activeScreenshot.label.toLowerCase().includes("dashboard") && (
+            <span className="mt-2 block text-label text-fg-subtle">
+              Dashboard figures shown are sample application data.
+            </span>
+          )}
         </figcaption>
-        {activeScreenshot.label.toLowerCase().includes("dashboard") && (
-          <p className="border-t border-white/10 px-4 py-2 text-xs text-white/50">
-            Dashboard figures shown are sample application data.
-          </p>
-        )}
       </figure>
 
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <p className="text-xs text-white/55">Select a screen to preview</p>
-        <div className="flex shrink-0 gap-2">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-label text-fg-subtle">Select a screen to preview</p>
+        <div className="flex shrink-0 items-center gap-2">
+          <a
+            href={activeScreenshot.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center px-2 text-small text-fg underline decoration-line underline-offset-4 hover:text-signal"
+          >
+            Open full size
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
           <button
             type="button"
             aria-label={`Previous ${projectName} screenshot`}
             onClick={() => move(-1)}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border bg-white/[0.03] transition-colors hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${accentClasses}`}
+            className={arrowClasses}
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           </button>
@@ -84,7 +116,7 @@ export function ProjectScreenshotGallery({
             type="button"
             aria-label={`Next ${projectName} screenshot`}
             onClick={() => move(1)}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border bg-white/[0.03] transition-colors hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${accentClasses}`}
+            className={arrowClasses}
           >
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </button>
@@ -103,10 +135,10 @@ export function ProjectScreenshotGallery({
             aria-label={`Show ${screenshot.label}`}
             aria-pressed={activeIndex === index}
             onClick={() => setActiveIndex(index)}
-            className={`w-28 shrink-0 overflow-hidden rounded-lg border bg-black/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:w-36 ${
+            className={`w-28 shrink-0 overflow-hidden rounded-lg border bg-surface sm:w-36 ${
               activeIndex === index
                 ? accentClasses
-                : "border-white/10 text-white/60 hover:border-white/25"
+                : "border-line text-fg-muted hover:border-fg-subtle"
             }`}
           >
             <span className="relative block aspect-video">
@@ -118,7 +150,7 @@ export function ProjectScreenshotGallery({
                 className="object-contain"
               />
             </span>
-            <span className="block truncate px-2 py-1.5 text-left text-[11px]">
+            <span className="block truncate px-2 py-1.5 text-left text-label">
               {screenshot.label}
             </span>
           </button>
