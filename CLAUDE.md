@@ -44,6 +44,8 @@ Inspect → Plan → Implement one scoped task → Verify → Review diff → Re
 - Stay inside this repository. Do not search or read other folders on the machine unless the task says so.
 - Every accepted task gets its own commit on a feature branch. Never commit to `main` directly.
 - Never push, merge to `main`, or deploy without explicit approval. Pushing to `main` deploys to production (the Vercel production branch is `main`, verified in the Vercel dashboard on 2026-12-04).
+- To compare branches or builds, use `git worktree` outside the repository. Never use `git stash` for this.
+- Run `git commit` and `git push` as separate commands. Never chain a push after commits.
 - Before committing: show `git status` and the staged file list; never stage `.next/`, `node_modules/`, or `.env*`.
 
 ## Verification standard
