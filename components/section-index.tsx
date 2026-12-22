@@ -3,15 +3,16 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 
 import { useActiveSection } from "@/components/use-active-section";
-import { sectionIndex } from "@/data/portfolio";
 
 /**
  * Desktop-only (>= 1024px) index of the numbered sections. The active marker
  * slides between links and a thin amber line fills with page scroll.
  * With reduced motion the marker simply jumps and the fill is not drawn.
  */
-export function SectionIndex() {
-  const active = useActiveSection();
+export type SectionIndexItem = { id: string; number: string; label: string };
+
+export function SectionIndex({ items }: { items: readonly SectionIndexItem[] }) {
+  const active = useActiveSection(items.map((item) => item.id));
   const { scrollYProgress } = useScroll();
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
 
@@ -32,7 +33,7 @@ export function SectionIndex() {
           className="absolute bottom-0 right-0 top-0 w-px origin-top bg-signal motion-reduce:hidden"
         />
         <ul className="relative">
-          {sectionIndex.map((s) => {
+          {items.map((s) => {
             const isActive = active === s.id;
             return (
               <li key={s.id} className="relative">

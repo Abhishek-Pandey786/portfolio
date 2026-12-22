@@ -10,17 +10,24 @@ import {
 } from "framer-motion";
 
 import { useActiveSection } from "@/components/use-active-section";
-import { siteConfig } from "@/data/portfolio";
 
 const MENU_ID = "site-menu";
 
-export function SiteHeader() {
+export type NavItem = { label: string; href: string };
+
+export function SiteHeader({
+  name,
+  navigation,
+}: {
+  name: string;
+  navigation: readonly NavItem[];
+}) {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const active = useActiveSection();
+  const active = useActiveSection(navigation.map((item) => item.href.slice(1)));
   const calm = useReducedMotion();
   const { scrollY } = useScroll();
 
@@ -78,12 +85,12 @@ export function SiteHeader() {
             href="#hero"
             className="inline-flex min-h-11 items-center text-body font-semibold text-fg"
           >
-            {siteConfig.name}
+            {name}
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center">
-              {siteConfig.navigation.map((item) => (
+              {navigation.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -125,7 +132,7 @@ export function SiteHeader() {
         className="border-t border-line bg-surface px-6 md:px-10 lg:hidden"
       >
         <ul className="mx-auto w-full max-w-6xl py-2">
-          {siteConfig.navigation.map((item) => (
+          {navigation.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}

@@ -12,6 +12,7 @@ import {
   ResumeCtaSection,
   SkillsSection,
 } from "@/components/sections";
+import { sectionIndex, siteConfig } from "@/data/portfolio";
 
 export default function Home() {
   return (
@@ -22,7 +23,7 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader name={siteConfig.name} navigation={siteConfig.navigation} />
       <main id="content" tabIndex={-1} className="outline-none">
         <HeroSection />
         <AboutSection />
@@ -35,7 +36,7 @@ export default function Home() {
         <ContactSection />
       </main>
       {/* After main in the DOM so keyboard users reach the content first; fixed in place by CSS. */}
-      <SectionIndex />
+      <SectionIndex items={sectionIndex} />
       <FooterSection />
     </div>
   );
