@@ -415,6 +415,11 @@
   transform: scaleX(0);
   transform-origin: left;
 }
+/* Stroke draw: Framer Motion animates --draw from 1 to 0 (a CSS rule beats the SVG attribute). */
+.js [data-m="stroke"] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--draw, 1);
+}
 
 /* Underline that draws in on hover and keyboard focus (transform only). */
 .link-draw {
@@ -482,6 +487,7 @@
   .js [data-m] {
     opacity: 1 !important;
     transform: none !important;
+    stroke-dashoffset: 0 !important;
   }
   .link-draw::after,
   .btn-lift,
@@ -501,5 +507,6 @@
   .js [data-m] {
     opacity: 1 !important;
     transform: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }

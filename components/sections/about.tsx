@@ -18,15 +18,36 @@ export function AboutSection() {
             title={about.title}
             id="about-title"
           />
-          <Image
-            src="/profile.jpeg"
-            alt={`Portrait of ${siteConfig.name}, smiling outdoors with a hillside landscape behind`}
-            width={1024}
-            height={1536}
-            sizes="(min-width: 1024px) 320px, 70vw"
-            data-m="fade"
-            className="mt-10 aspect-[4/5] w-full max-w-xs object-cover object-[50%_20%]"
-          />
+          {/* Circular portrait: 2px signal border, plus an outer 1px ring offset 8px that draws in. */}
+          <div className="relative mt-10 size-[176px] md:size-[216px] lg:size-[256px]">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 100 100"
+              className="pointer-events-none absolute inset-0 size-full"
+            >
+              <circle
+                data-m="stroke"
+                cx="50"
+                cy="50"
+                r="49.5"
+                pathLength="1"
+                transform="rotate(-90 50 50)"
+                fill="none"
+                strokeWidth="1"
+                vectorEffect="non-scaling-stroke"
+                className="stroke-signal/50"
+              />
+            </svg>
+            <Image
+              src="/profile.jpeg"
+              alt={`Portrait of ${siteConfig.name}, smiling outdoors with a hillside landscape behind`}
+              width={1024}
+              height={1536}
+              sizes="(min-width: 1024px) 240px, (min-width: 768px) 200px, 160px"
+              data-m="fade"
+              className="absolute inset-2 size-[calc(100%-16px)] rounded-full border-2 border-signal object-cover object-[50%_28%]"
+            />
+          </div>
         </div>
 
         <div className="min-w-0 lg:col-span-7 lg:pt-3">
