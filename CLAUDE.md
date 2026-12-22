@@ -7,12 +7,13 @@ Durable instructions for Claude Code. Evolving state lives in `PROJECT_STATUS.md
 Personal developer portfolio of **Abhishek Pandey**, an early-career software engineer.
 Canonical URL: `https://portfolio-topaz-beta-91.vercel.app/` (Vercel).
 
-## Stack (verified 2026-12-01; re-check `package.json` before relying on versions)
+## Stack (verified 2026-12-28 against `package.json`; re-check it before relying on versions)
 
 - Next.js 16.4.6, App Router; all routes static (`/`, `/_not-found`, `/opengraph-image`)
 - React 19.2.4, TypeScript strict, `@/*` path alias
-- Tailwind CSS 4 via CSS + PostCSS (no `tailwind.config` file); shadcn CSS imports
-- Framer Motion, GSAP, next-themes
+- Tailwind CSS 4 via CSS + PostCSS (no `tailwind.config` file)
+- Framer Motion, lucide-react, clsx, tailwind-merge
+- Dev tooling: ESLint 9 with eslint-config-next, TypeScript 5, `@tailwindcss/postcss`
 - npm (package-lock.json). No test framework.
 
 ## Architecture
@@ -23,7 +24,8 @@ Canonical URL: `https://portfolio-topaz-beta-91.vercel.app/` (Vercel).
 - `app/globals.css` — design tokens, global styles
 - `data/portfolio.ts` — most content. Exceptions: screenshot lists live in `components/sections/projects.tsx`; some labels and metadata are inline in components.
 - `components/sections/project-screenshot-gallery.tsx` — reusable gallery (project name, accent, image list)
-- `components/section-shell.tsx`, `components/section-heading.tsx` — shared section layout
+- `components/section-shell.tsx`, `components/section-heading.tsx`, `components/rule.tsx` — shared section layout (ruled edge, numbered heading)
+- `components/motion/motion-provider.tsx` — the one client engine that plays reveals declared with `data-m` attributes; `components/site-header.tsx`, `components/section-index.tsx` — header and desktop section index (they receive their data as props from `app/page.tsx`)
 - `public/projects/<project>/` — project screenshots
 - `next.config.ts` — image qualities limited to 75 and 100
 
@@ -98,7 +100,7 @@ Architecture diagrams and "what I'd do differently" notes use only facts or word
 
 ## Hard restrictions
 
-- Do not add `suppressHydrationWarning` to `<body>`. A past cursor-attribute hydration warning came from a browser extension. The existing one on `<html>` (next-themes) is expected.
+- Do not add `suppressHydrationWarning` to `<body>`. A past cursor-attribute hydration warning came from a browser extension. The existing one on `<html>` is expected (the head script that gates motion changes its class).
 - Do not delete components, assets or dependencies based only on apparent non-use. Report them and wait for approval.
 - Do not run `npm audit fix --force`. Dependency upgrades are their own scoped task.
 - Do not install, upgrade or remove dependencies unless the task says so.

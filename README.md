@@ -14,8 +14,8 @@ to the sections, including a menu for small screens.
 - All pages are generated statically. The build output lists `/`, `/_not-found` and
   `/opengraph-image` as static.
 - `app/opengraph-image.tsx` generates the social preview image (1200×630).
-- The CampusSync project card has a screenshot gallery with previous/next buttons and
-  thumbnails.
+- The CampusSync case study has a screenshot gallery with previous/next buttons,
+  thumbnails and an "Open full size" link.
 - The site uses a dark theme.
 
 There is no backend, database or API of its own, and the code reads no environment
@@ -45,9 +45,10 @@ app/
   opengraph-image.tsx    Generated social preview image
 components/
   sections/              One component per page section, plus the screenshot gallery
-  motion/                Framer Motion wrappers (scroll reveal, hover effect)
-  ui/                    Shared UI primitives (button)
+  motion/                Framer Motion engine for scroll and load reveals
   site-header.tsx        Header and navigation
+  section-index.tsx      Desktop section index
+  rule.tsx               Ruled line that draws in
   section-shell.tsx      Shared section layout
   section-heading.tsx    Shared section heading
 data/
