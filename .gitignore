@@ -44,3 +44,7 @@ next-env.d.ts
 AGENTS.md
 antigravity.md
 .github/copilot-instructions.md
+
+# Local assistant notes and status (kept on disk, not in the public repo)
+CLAUDE.md
+PROJECT_STATUS.md

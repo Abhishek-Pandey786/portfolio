@@ -56,7 +56,6 @@ data/
 lib/utils.ts             className helper
 public/                  profile.jpeg, resume.pdf, projects/campusync/ (screenshots)
 next.config.ts           Next.js config (restricts image qualities to 75 and 100)
-CLAUDE.md                Instructions for AI coding assistants working in this repository
 ```
 
 ## Where the content lives
