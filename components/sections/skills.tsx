@@ -1,67 +1,59 @@
-"use client";
-
-import {
-  Code2,
-  Server,
-  Layout,
-  Database,
-  Wrench,
-  BookOpen,
-  Brain,
-} from "lucide-react";
-
 import { SectionHeading } from "@/components/section-heading";
-import { Reveal } from "@/components/motion/reveal";
-import { HoverCard } from "@/components/motion/hover-card-effect";
 import { SectionShell } from "@/components/section-shell";
-import { siteConfig } from "@/data/portfolio";
+import { siteConfig, type SkillItem } from "@/data/portfolio";
 
-const iconMap: Record<string, React.ReactNode> = {
-  code: <Code2 className="h-4 w-4" />,
-  server: <Server className="h-4 w-4" />,
-  layout: <Layout className="h-4 w-4" />,
-  database: <Database className="h-4 w-4" />,
-  wrench: <Wrench className="h-4 w-4" />,
-  book: <BookOpen className="h-4 w-4" />,
-  brain: <Brain className="h-4 w-4" />,
-};
+/** Items with a verified "used in" marker first, then the rest. Order within each set is kept. */
+function orderItems(items: SkillItem[]): SkillItem[] {
+  const marked = items.filter((item) => item.usedIn && item.usedIn.length > 0);
+  const unmarked = items.filter((item) => !item.usedIn || item.usedIn.length === 0);
+  return [...marked, ...unmarked];
+}
 
 export function SkillsSection() {
   return (
-    <SectionShell id="skills">
-      <Reveal>
-        <SectionHeading
-          eyebrow="Tech stack"
-          title={siteConfig.skills.title}
-          description={siteConfig.skills.description}
-        />
-      </Reveal>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {siteConfig.skills.groups.map((group, index) => (
-          <Reveal key={group.title} delay={index * 0.06}>
-            <HoverCard glowColor="cyan" className="h-full">
-              <div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-white/15">
-                <div className="flex items-center gap-2.5 text-white/70">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5">
-                    {iconMap[group.icon] || <Code2 className="h-4 w-4" />}
-                  </div>
-                  <h3 className="text-sm font-semibold text-white">
-                    {group.title}
-                  </h3>
-                </div>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {group.items.map((item) => (
+    <SectionShell id="skills" variant="editorial" labelledBy="skills-title">
+      <SectionHeading
+        number="02"
+        eyebrow="Tech stack"
+        title={siteConfig.skills.title}
+        description={siteConfig.skills.description}
+        id="skills-title"
+      />
+
+      <div className="mt-16 border-b border-line">
+        {siteConfig.skills.groups.map((group) => (
+          <div
+            key={group.title}
+            className="grid grid-cols-1 gap-4 border-t border-line py-8 lg:grid-cols-12 lg:gap-16"
+          >
+            <h3 className="text-h3 font-semibold text-fg lg:col-span-4">
+              {group.title}
+            </h3>
+            <ul className="min-w-0 space-y-2 lg:col-span-8">
+              {orderItems(group.items).map((item) => {
+                const marked = item.usedIn && item.usedIn.length > 0;
+                return (
+                  <li
+                    key={item.name}
+                    className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5"
+                  >
                     <span
-                      key={item}
-                      className="skill-tag cursor-default rounded-md border border-white/8 bg-white/[0.04] px-2.5 py-1 text-xs text-white/70"
+                      className={
+                        marked ? "text-body text-fg" : "text-body text-fg-muted"
+                      }
                     >
-                      {item}
+                      {item.name}
                     </span>
-                  ))}
-                </div>
-              </div>
-            </HoverCard>
-          </Reveal>
+                    {marked ? (
+                      <span className="font-mono text-label text-fg-subtle">
+                        Used in: {item.usedIn!.join(", ")}
+                      </span>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         ))}
       </div>
     </SectionShell>

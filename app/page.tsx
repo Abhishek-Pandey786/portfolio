@@ -1,3 +1,4 @@
+import { SectionIndex } from "@/components/section-index";
 import { SiteHeader } from "@/components/site-header";
 import {
   AboutSection,
@@ -22,6 +23,7 @@ export default function Home() {
         Skip to content
       </a>
       <SiteHeader />
+      <SectionIndex />
       <main id="content" tabIndex={-1} className="outline-none">
         <HeroSection />
         <AboutSection />

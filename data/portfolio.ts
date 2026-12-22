@@ -28,6 +28,12 @@ export type Reflection = { body: string };
  */
 export type Confirmed<T> = { status: "confirmed" | "placeholder"; value: T };
 
+/**
+ * One skill. `usedIn` lists project names only where the owner has verified
+ * the pairing; leave it out otherwise. Never infer it.
+ */
+export type SkillItem = { name: string; usedIn?: string[] };
+
 export type CaseStudy = {
   slug: "campussync" | "cuma";
   /** Selects the small project marker colour (CampusSync cyan, CUMA violet). */
@@ -116,32 +122,80 @@ export const siteConfig = {
       {
         title: "Languages",
         icon: "code",
-        items: ["Python", "JavaScript", "TypeScript", "Java", "SQL", "C/C++"],
+        items: [
+          { name: "Python", usedIn: ["CampusSync", "CUMA", "Education Platform", "TheraScape"] },
+          { name: "JavaScript" },
+          { name: "TypeScript", usedIn: ["This portfolio"] },
+          { name: "Java", usedIn: ["Punch It"] },
+          { name: "SQL", usedIn: ["CUMA"] },
+          { name: "C/C++" },
+        ],
       },
       {
         title: "Backend & APIs",
         icon: "server",
-        items: ["FastAPI", "Flask", "Node.js", "Express.js", "REST APIs", "JWT Authentication", "RBAC", "OOP", "Microservices Architecture"],
+        items: [
+          { name: "FastAPI", usedIn: ["CampusSync"] },
+          { name: "Flask", usedIn: ["Education Platform", "TheraScape"] },
+          { name: "Node.js", usedIn: ["CUMA"] },
+          { name: "Express.js", usedIn: ["CUMA"] },
+          { name: "REST APIs", usedIn: ["CampusSync", "CUMA", "Education Platform"] },
+          { name: "JWT Authentication" },
+          { name: "RBAC" },
+          { name: "OOP" },
+          { name: "Microservices Architecture", usedIn: ["Education Platform"] },
+        ],
       },
       {
         title: "Frontend",
         icon: "layout",
-        items: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
+        items: [
+          { name: "React.js", usedIn: ["CampusSync", "CUMA"] },
+          { name: "Next.js", usedIn: ["This portfolio"] },
+          { name: "HTML5" },
+          { name: "CSS3" },
+          { name: "Tailwind CSS", usedIn: ["This portfolio"] },
+        ],
       },
       {
         title: "Databases & Data",
         icon: "database",
-        items: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Firebase", "SQL Query Design", "pandas", "NumPy", "scikit-learn"],
+        items: [
+          { name: "PostgreSQL", usedIn: ["CampusSync"] },
+          { name: "MySQL", usedIn: ["CUMA"] },
+          { name: "MongoDB", usedIn: ["Education Platform"] },
+          { name: "SQLite", usedIn: ["Punch It"] },
+          { name: "Firebase" },
+          { name: "SQL Query Design" },
+          { name: "pandas" },
+          { name: "NumPy" },
+          { name: "scikit-learn", usedIn: ["CampusSync"] },
+        ],
       },
       {
         title: "Tools & Infrastructure",
         icon: "wrench",
-        items: ["Git", "GitHub", "Docker", "Docker Compose", "Postman", "Alembic", "AWS Fundamentals", "CI/CD (Basic)"],
+        items: [
+          { name: "Git" },
+          { name: "GitHub" },
+          { name: "Docker", usedIn: ["CampusSync"] },
+          { name: "Docker Compose", usedIn: ["CampusSync", "Education Platform"] },
+          { name: "Postman" },
+          { name: "Alembic" },
+          { name: "AWS Fundamentals" },
+          { name: "CI/CD (Basic)" },
+        ],
       },
       {
         title: "AI & Evaluation",
         icon: "brain",
-        items: ["Gemini API", "LLM Evaluation", "Prompt Analysis", "AI-Generated Code Evaluation", "ML Classification"],
+        items: [
+          { name: "Gemini API", usedIn: ["CampusSync", "CUMA", "TheraScape"] },
+          { name: "LLM Evaluation", usedIn: ["Ethara AI"] },
+          { name: "Prompt Analysis" },
+          { name: "AI-Generated Code Evaluation" },
+          { name: "ML Classification", usedIn: ["CampusSync"] },
+        ],
       },
     ],
   },
