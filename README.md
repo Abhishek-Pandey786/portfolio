@@ -29,7 +29,6 @@ variables.
 - Tailwind CSS
 - Framer Motion (scroll reveals, header and section-index motion)
 - next-themes (theme provider), lucide-react (icons)
-- Radix UI `Slot` and class-variance-authority for the shared Button component
 - Fonts: Space Grotesk and JetBrains Mono, loaded through `next/font`
 
 Exact versions are in `package.json` and `package-lock.json`.
