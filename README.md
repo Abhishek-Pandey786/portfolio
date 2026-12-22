@@ -28,7 +28,7 @@ variables.
 - TypeScript (strict mode)
 - Tailwind CSS
 - Framer Motion (scroll reveals, header and section-index motion)
-- next-themes (theme provider), lucide-react (icons)
+- lucide-react (icons)
 - Fonts: Space Grotesk and JetBrains Mono, loaded through `next/font`
 
 Exact versions are in `package.json` and `package-lock.json`.
@@ -39,7 +39,7 @@ Key files only:
 
 ```text
 app/
-  layout.tsx             Root layout: fonts, theme provider, page metadata
+  layout.tsx             Root layout: fonts, dark theme class, page metadata
   page.tsx               Composes the page sections in order
   globals.css            Tailwind import, theme tokens, global styles and animations
   opengraph-image.tsx    Generated social preview image

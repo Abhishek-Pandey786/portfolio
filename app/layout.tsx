@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
 import { MotionProvider } from "@/components/motion/motion-provider";
-import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/data/portfolio";
 import "./globals.css";
 
@@ -61,16 +60,14 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${displayFont.variable} ${monoFont.variable} h-full antialiased`}
+      className={`${displayFont.variable} ${monoFont.variable} dark h-full antialiased`}
     >
       <head>
         {/* Hides reveal targets before first paint, only when JS runs and motion is allowed. */}
         <script dangerouslySetInnerHTML={{ __html: motionGate }} />
       </head>
       <body className="min-h-full bg-canvas text-fg">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <MotionProvider>{children}</MotionProvider>
-        </ThemeProvider>
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );
