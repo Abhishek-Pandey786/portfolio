@@ -34,6 +34,15 @@ export type Confirmed<T> = { status: "confirmed" | "placeholder"; value: T };
  */
 export type SkillItem = { name: string; usedIn?: string[] };
 
+/** One education entry. `coursework` is rendered only when it has items; never fill it in without the owner's list. */
+export type EducationItem = {
+  period: string;
+  institution: string;
+  cgpa: string;
+  description: string;
+  coursework: string[];
+};
+
 export type CaseStudy = {
   slug: "campussync" | "cuma";
   /** Selects the small project marker colour (CampusSync cyan, CUMA violet). */
@@ -352,11 +361,14 @@ export const siteConfig = {
     description: "",
     items: [
       {
-        title: "CHRIST University",
-        type: "Education",
-        description: "2024–2026",
+        period: "2024 – 2026",
+        institution: "CHRIST (Deemed to be University), Bengaluru",
+        cgpa: "CGPA: 3.43 / 4.00",
+        description:
+          "AICTE-approved two-year postgraduate programme in the Department of Computer Science, covering core computing, software development and applied areas such as machine learning and cloud computing.",
+        coursework: [],
       },
-    ],
+    ] satisfies EducationItem[],
   },
   resume: {
     title: "Download my resume",
