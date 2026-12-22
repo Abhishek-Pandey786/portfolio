@@ -7,7 +7,7 @@ Durable instructions for Claude Code. Evolving state lives in `PROJECT_STATUS.md
 Personal developer portfolio of **Abhishek Pandey**, an early-career software engineer.
 Canonical URL: `https://portfolio-topaz-beta-91.vercel.app/` (Vercel).
 
-## Stack (verified 2026-12-28 against `package.json`; re-check it before relying on versions)
+## Stack (verified 2026-12-22 against `package.json`; re-check it before relying on versions)
 
 - Next.js 16.4.6, App Router; all routes static (`/`, `/_not-found`, `/opengraph-image`)
 - React 19.2.4, TypeScript strict, `@/*` path alias
