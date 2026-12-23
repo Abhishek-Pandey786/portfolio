@@ -135,8 +135,8 @@ export const siteConfig = {
           { name: "Node.js", usedIn: ["CUMA"] },
           { name: "Express.js", usedIn: ["CUMA"] },
           { name: "REST APIs", usedIn: ["CampusSync", "CUMA", "Education Platform"] },
-          { name: "JWT Authentication" },
-          { name: "RBAC" },
+          { name: "JWT Authentication", usedIn: ["CampusSync"] },
+          { name: "RBAC", usedIn: ["CampusSync"] },
           { name: "OOP" },
           { name: "Microservices Architecture", usedIn: ["Education Platform"] },
         ],
@@ -227,13 +227,11 @@ export const siteConfig = {
         title: "CampusSync",
         category: "Workflow Automation & ML Evaluation",
         description:
-          "A workflow application with a React frontend, FastAPI REST APIs, PostgreSQL-backed workflow data, machine learning inference, Gemini-generated prediction explanations, and ML risk-based alerting with scan and escalation endpoints.",
+          "A campus service-request system with a FastAPI backend, React frontend and PostgreSQL, using role-based access, a six-stage workflow and SLA alerts.",
         highlights: [
-          "Implemented 30+ REST API endpoints across five routers, with JWT authentication and bcrypt password hashing.",
-          "Created a PostgreSQL schema covering six workflow stages and audit logging; engineered 19 workflow-data features and evaluated five scikit-learn classifiers.",
-          "Logistic Regression reported 98.68% accuracy and a 0.9756 F1 score in model evaluation; these are evaluation results, not real-world operational performance claims.",
-          "Built a React frontend, exposed ML inference through a REST endpoint, and integrated Gemini 2.0 Flash to explain predictions.",
-          "Configured ML risk-based alerting with scan and escalation endpoints and Docker Compose across three services.",
+          "Built a FastAPI, React and PostgreSQL service-request system, containerized with Docker Compose across 3 services, with 30+ REST endpoints across five routers, JWT authentication, bcrypt password hashing and student/admin role-based access.",
+          "Implemented a six-stage request workflow with action log and stage history, an admin-run SLA scan that flags at-risk and breached requests with escalation history, and Gemini-generated prediction explanations with timeout and fallback.",
+          "Fixed security and reliability bugs (admin self-registration, a Postgres datetime crash, colliding request numbers) with 73 pytest tests, and cut initial JavaScript from about 700 kB to 234 kB through route-level code splitting.",
         ],
         stack: [
           "Python",
@@ -244,33 +242,28 @@ export const siteConfig = {
           "Gemini 2.0 Flash",
           "Docker Compose",
         ],
-        repo: "https://github.com/Abhishek-Pandey786/campus-sync-wokflow-automation",
+        repo: "https://github.com/Abhishek-Pandey786/campus-sync-workflow-automation",
         slug: "campussync",
         marker: "campussync",
         // Claims here are limited to what has been checked against the project repositories; do not add claims without verification.
         specs: [
-          { label: "REST API", value: "30+ endpoints across 5 routers" },
-          { label: "Authentication", value: "JWT and bcrypt" },
+          { label: "Endpoints", value: "30+ across 5 routers" },
+          { label: "Authentication", value: "JWT, bcrypt, student and admin roles" },
           {
             label: "Database",
-            value: "PostgreSQL schema for 6 workflow stages, with audit logging",
-          },
-          { label: "ML features", value: "19 engineered features" },
-          {
-            label: "Models compared",
-            value: "5 classifiers; best: Logistic Regression",
+            value: "PostgreSQL 15; six-stage workflow with action log and stage history",
           },
           {
-            label: "Offline evaluation",
+            label: "Alerts",
             value:
-              "Logistic Regression: 98.68% accuracy, F1 0.9756. An evaluation result, not an operational or business outcome.",
+              "Admin-run SLA scan (at-risk at 75% of SLA, or breached) with escalation history",
           },
-          { label: "ML inference", value: "Exposed through a REST endpoint" },
           {
-            label: "Explanations",
-            value: "Gemini 2.0 Flash explains predictions",
+            label: "Prediction",
+            value:
+              "Prototype delay model trained on synthetic data, with Gemini-written explanations",
           },
-          { label: "Alerts", value: "ML risk-based alerting with scan and escalation endpoints" },
+          { label: "Testing", value: "73 pytest tests" },
           { label: "Containers", value: "Docker Compose, 3 services" },
         ],
       } satisfies CaseStudy,
