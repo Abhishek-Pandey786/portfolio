@@ -7,6 +7,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 type ProjectScreenshot = {
   src: string;
   label: string;
+  /** Shorter text for the thumbnail when the caption is long. */
+  shortLabel?: string;
   alt: string;
   width: number;
   height: number;
@@ -242,7 +244,7 @@ export function ProjectScreenshotGallery({
               />
             </span>
             <span className="line-clamp-2 block px-2 py-1.5 text-left text-label">
-              {screenshot.label}
+              {screenshot.shortLabel ?? screenshot.label}
             </span>
           </button>
         ))}

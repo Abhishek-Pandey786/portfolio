@@ -225,7 +225,7 @@ export const siteConfig = {
     featured: [
       {
         title: "CampusSync",
-        category: "Workflow Automation & ML Evaluation",
+        category: "Workflow Automation",
         description:
           "A campus service-request system with a FastAPI backend, React frontend and PostgreSQL, using role-based access, a six-stage workflow and SLA alerts.",
         highlights: [
