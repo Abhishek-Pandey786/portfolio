@@ -38,15 +38,31 @@ export function CaseStudyView({ study, gallery }: Props) {
           <h3 id={titleId} className="mt-3 text-h2 font-semibold text-fg">
             {study.title}
           </h3>
-          <a
-            href={study.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-draw mt-4 inline-flex min-h-11 items-center text-small text-fg underline decoration-line underline-offset-4 hover:text-signal"
-          >
-            View on GitHub
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6">
+            <a
+              href={study.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-draw inline-flex min-h-11 items-center text-small text-fg underline decoration-line underline-offset-4 hover:text-signal"
+            >
+              View on GitHub
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            {study.liveUrl ? (
+              <a
+                href={study.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-draw inline-flex min-h-11 items-center text-small text-fg underline decoration-line underline-offset-4 hover:text-signal"
+              >
+                Live demo
+                <span className="sr-only"> of {study.title} (opens in a new tab)</span>
+              </a>
+            ) : null}
+          </div>
+          {study.liveUrl && study.liveNote ? (
+            <p className="text-label text-fg-subtle">{study.liveNote}</p>
+          ) : null}
         </header>
 
         <div className="min-w-0 lg:col-span-8">

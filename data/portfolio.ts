@@ -53,6 +53,9 @@ export type CaseStudy = {
   highlights: string[];
   stack: string[];
   repo: string;
+  /** Optional live demo: link, plus a short note shown beside it. Only owner-verified. */
+  liveUrl?: string;
+  liveNote?: string;
   specs: Spec[];
   architecture?: Confirmed<Architecture>;
   reflection?: Confirmed<Reflection>;
@@ -229,9 +232,9 @@ export const siteConfig = {
         description:
           "A campus service-request system with a FastAPI backend, React frontend and PostgreSQL, using role-based access, a six-stage workflow and SLA alerts.",
         highlights: [
-          "Built a FastAPI, React and PostgreSQL service-request system, containerized with Docker Compose across 3 services, with 30+ REST endpoints across five routers, JWT authentication, bcrypt password hashing and student/admin role-based access.",
-          "Implemented a six-stage request workflow with action log and stage history, an admin-run SLA scan that flags at-risk and breached requests with escalation history, and Gemini-generated prediction explanations with timeout and fallback.",
-          "Fixed security and reliability bugs (admin self-registration, a Postgres datetime crash, colliding request numbers) with 73 pytest tests, and cut initial JavaScript from about 700 kB to 234 kB through route-level code splitting.",
+          "Built and deployed a FastAPI, React and PostgreSQL service-request system on Render, Vercel and Neon, with 30+ REST endpoints across five routers, JWT authentication, bcrypt password hashing, student/admin role-based access and rate limiting.",
+          "Implemented a six-stage request workflow with action log and stage history, an admin-run SLA scan that flags at-risk and breached requests with escalation history, and Gemini-generated prediction explanations with a fallback.",
+          "Fixed security and reliability bugs (admin self-registration, a Postgres datetime crash, colliding request numbers) with 95 pytest tests, redesigned the responsive React UI, and cut initial JavaScript from about 700 kB to 234 kB through route-level code splitting.",
         ],
         stack: [
           "Python",
@@ -243,12 +246,17 @@ export const siteConfig = {
           "Docker Compose",
         ],
         repo: "https://github.com/Abhishek-Pandey786/campus-sync-workflow-automation",
+        liveUrl: "https://campussync-nu.vercel.app/",
+        liveNote: "Free-tier hosting: the first load can take about a minute.",
         slug: "campussync",
         marker: "campussync",
         // Claims here are limited to what has been checked against the project repositories; do not add claims without verification.
         specs: [
           { label: "Endpoints", value: "30+ across 5 routers" },
-          { label: "Authentication", value: "JWT, bcrypt, student and admin roles" },
+          {
+            label: "Authentication",
+            value: "JWT, bcrypt, student and admin roles, rate limiting",
+          },
           {
             label: "Database",
             value: "PostgreSQL 15; six-stage workflow with action log and stage history",
@@ -263,8 +271,11 @@ export const siteConfig = {
             value:
               "Prototype delay model trained on synthetic data, with Gemini-written explanations",
           },
-          { label: "Testing", value: "73 pytest tests" },
-          { label: "Containers", value: "Docker Compose, 3 services" },
+          { label: "Testing", value: "95 pytest tests" },
+          {
+            label: "Hosting",
+            value: "Backend on Render, frontend on Vercel, database on Neon",
+          },
         ],
       } satisfies CaseStudy,
       {
